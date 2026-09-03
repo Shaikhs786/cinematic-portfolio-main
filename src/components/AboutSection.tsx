@@ -68,7 +68,7 @@ export const AboutSection: FC = () => {
   return (
     <section 
       id="about" 
-      className="relative w-screen min-h-screen bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black py-24 lg:py-32 px-6 sm:px-12 lg:px-20 overflow-hidden flex items-center"
+      className="relative w-screen min-h-screen bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black py-20 lg:py-32 px-6 sm:px-12 lg:px-20 overflow-hidden flex items-center"
     >
       {/* ================= BACKGROUND GLOWS & FLOATING PARTICLES ================= */}
       <motion.div 
@@ -90,7 +90,7 @@ export const AboutSection: FC = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center space-x-4 mb-10"
+          className="flex items-center space-x-4 mb-8 lg:mb-10"
         >
           <span 
             className="text-[11px] font-medium tracking-[0.35em] uppercase text-[#D4AF37]"
@@ -102,101 +102,31 @@ export const AboutSection: FC = () => {
         </motion.div>
 
         {/* Main Grid: Content + Portrait */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start"
+        >
           
-          {/* ================= LEFT CONTENT (7 COLS) ================= */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            className="lg:col-span-7 flex flex-col justify-center"
-          >
-            {/* Cinematic Headline with Glow Flare */}
-            <motion.div variants={fadeUpVariants} className="relative mb-6 select-none">
-              <h2
-                className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.4rem] tracking-tight uppercase leading-[0.88]"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-              >
-                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#D5CBC0] to-[#605448] drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]">
-                  ENGINEERING THE UNEXPLORED.
-                </span>
-                <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#F7E7C4] via-[#C99E5D] to-[#543B1A] drop-shadow-[0_8px_25px_rgba(201,158,93,0.3)]">
-                  EMBEDDED TO ORBIT.
-                </span>
-              </h2>
-            </motion.div>
-
-            {/* Verified Bio Paragraph */}
-            <motion.p
-              variants={fadeUpVariants}
-              className="text-xs sm:text-sm md:text-[14.5px] font-light text-[#B3A497] leading-[1.85] tracking-wide mb-10 max-w-xl"
-              style={{ fontFamily: "'Montserrat', sans-serif" }}
+          {/* ================= 1. CINEMATIC HEADLINE (ORDER 1 ON MOBILE) ================= */}
+          <motion.div variants={fadeUpVariants} className="lg:col-span-7 lg:col-start-1 order-1 relative select-none">
+            <h2
+              className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.4rem] tracking-tight uppercase leading-[0.88]"
+              style={{ fontFamily: "'Bebas Neue', sans-serif" }}
             >
-              I am <span className="text-[#F3DBB3] font-medium">Shaikh Suleman Daud</span>, an Electronics &amp; Telecommunication Engineering student specializing in embedded systems, IoT network architectures, and circuit design &amp; debugging. With a strong passion for space technology and real-time remote telemetry, I focus on building reliable, edge-powered hardware systems that solve critical real-world challenges.
-            </motion.p>
-
-            {/* Concise 4-Item Achievement Metrics Grid */}
-            <motion.div 
-              variants={fadeUpVariants}
-              className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 pb-2 border-t border-[#8C6D4F]/25"
-            >
-              {/* Stat 1 */}
-              <div className="flex flex-col">
-                <span 
-                  className="text-2xl sm:text-3xl font-light text-[#F4EBE2] tracking-tight uppercase"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-                >
-                  Final Year
-                </span>
-                <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#A8988B] mt-0.5">
-                  B.Tech E&amp;TC (MGM's COE)
-                </span>
-              </div>
-
-              {/* Stat 2 */}
-              <div className="flex flex-col">
-                <span 
-                  className="text-2xl sm:text-3xl font-light text-[#D4AF37] tracking-tight uppercase"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-                >
-                  Published
-                </span>
-                <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#A8988B] mt-0.5">
-                  JOIREM Journal Author
-                </span>
-              </div>
-
-              {/* Stat 3 */}
-              <div className="flex flex-col">
-                <span 
-                  className="text-2xl sm:text-3xl font-light text-[#F4EBE2] tracking-tight uppercase"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-                >
-                  Ambassador
-                </span>
-                <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#A8988B] mt-0.5">
-                  E-Cell, IIT Bombay
-                </span>
-              </div>
-
-              {/* Stat 4 */}
-              <div className="flex flex-col">
-                <span 
-                  className="text-2xl sm:text-3xl font-light text-[#D4AF37] tracking-tight uppercase"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-                >
-                  National
-                </span>
-                <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#A8988B] mt-0.5">
-                  ISRO BAH, IETE, SIH, DIPEX
-                </span>
-              </div>
-            </motion.div>
+              <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#FFFFFF] via-[#D5CBC0] to-[#605448] drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)]">
+                ENGINEERING THE UNEXPLORED.
+              </span>
+              <span className="block text-transparent bg-clip-text bg-gradient-to-b from-[#F7E7C4] via-[#C99E5D] to-[#543B1A] drop-shadow-[0_8px_25px_rgba(201,158,93,0.3)]">
+                EMBEDDED TO ORBIT.
+              </span>
+            </h2>
           </motion.div>
 
-          {/* ================= RIGHT PORTRAIT FRAME ================= */}
-          <div className="lg:col-span-5 flex items-center justify-center relative perspective-[1400px]">
+          {/* ================= 2. PORTRAIT FRAME (ORDER 2 ON MOBILE, RIGHT COL ON DESKTOP) ================= */}
+          <div className="lg:col-span-5 lg:col-start-8 lg:row-span-3 order-2 flex items-center justify-center relative perspective-[1400px] w-full my-4 lg:my-0">
             
             {/* Ambient Animated Gold Glow Ring Behind Frame */}
             <motion.div 
@@ -238,7 +168,7 @@ export const AboutSection: FC = () => {
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative p-3.5 border border-[#8C6D4F]/40 rounded-sm bg-[#120F0C]/80 backdrop-blur-xl shadow-[0_25px_70px_rgba(0,0,0,0.95)] cursor-pointer group transition-colors duration-500 hover:border-[#D4AF37]/80"
+              className="relative p-3 sm:p-3.5 border border-[#8C6D4F]/40 rounded-sm bg-[#120F0C]/80 backdrop-blur-xl shadow-[0_25px_70px_rgba(0,0,0,0.95)] cursor-pointer group transition-colors duration-500 hover:border-[#D4AF37]/80 w-full max-w-[320px] sm:max-w-[390px]"
             >
               {/* Dynamic Laser Border Pulse on Card Perimeter */}
               <div className="absolute inset-0 rounded-sm pointer-events-none overflow-hidden">
@@ -251,20 +181,19 @@ export const AboutSection: FC = () => {
 
               {/* Locked Corner Gold Accent Brackets */}
               <div className="pointer-events-none">
-                <div className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-[#D4AF37] transition-transform duration-500 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 shadow-[0_0_10px_rgba(212,175,55,0.4)]" />
-                <div className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-[#D4AF37] transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shadow-[0_0_10px_rgba(212,175,55,0.4)]" />
-                <div className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-[#D4AF37] transition-transform duration-500 group-hover:-translate-x-0.5 group-hover:translate-y-0.5 shadow-[0_0_10px_rgba(212,175,55,0.4)]" />
-                <div className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-[#D4AF37] transition-transform duration-500 group-hover:translate-x-0.5 group-hover:translate-y-0.5 shadow-[0_0_10px_rgba(212,175,55,0.4)]" />
+                <div className="absolute top-0 left-0 w-5 sm:w-6 h-5 sm:h-6 border-t-2 border-l-2 border-[#D4AF37] transition-transform duration-500 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 shadow-[0_0_10px_rgba(212,175,55,0.4)]" />
+                <div className="absolute top-0 right-0 w-5 sm:w-6 h-5 sm:h-6 border-t-2 border-r-2 border-[#D4AF37] transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shadow-[0_0_10px_rgba(212,175,55,0.4)]" />
+                <div className="absolute bottom-0 left-0 w-5 sm:w-6 h-5 sm:h-6 border-b-2 border-l-2 border-[#D4AF37] transition-transform duration-500 group-hover:-translate-x-0.5 group-hover:translate-y-0.5 shadow-[0_0_10px_rgba(212,175,55,0.4)]" />
+                <div className="absolute bottom-0 right-0 w-5 sm:w-6 h-5 sm:h-6 border-b-2 border-r-2 border-[#D4AF37] transition-transform duration-500 group-hover:translate-x-0.5 group-hover:translate-y-0.5 shadow-[0_0_10px_rgba(212,175,55,0.4)]" />
               </div>
 
               {/* Portrait Image Canvas */}
-              <div className="relative overflow-hidden flex items-center justify-center w-full max-w-[390px] aspect-[4/5] bg-black rounded-sm">
+              <div className="relative overflow-hidden flex items-center justify-center w-full aspect-[4/5] bg-black rounded-sm">
                 {/* Main Portrait */}
                 <img
                   src="/profile.png"
                   alt="Shaikh Suleman Daud"
-                  style={{ transform: 'scale(1.25) translateX(-18px) translateY(12px)', objectFit: 'cover' }}
-                  className="w-full h-full filter brightness-[0.96] contrast-[1.08] saturate-[1.02] group-hover:brightness-105 group-hover:contrast-[1.12] transition-all duration-700 ease-out"
+                  className="w-full h-full object-cover filter brightness-[0.96] contrast-[1.08] saturate-[1.02] group-hover:brightness-105 group-hover:contrast-[1.12] transition-all duration-700 ease-out transform scale-[1.12] sm:scale-[1.25] -translate-x-[12px] sm:-translate-x-[18px] translate-y-[16px] sm:translate-y-[12px]"
                 />
 
                 {/* Mouse-Tracked Holographic Glass Spotlight Sweep */}
@@ -280,9 +209,9 @@ export const AboutSection: FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent pointer-events-none" />
 
                 {/* Monoline Signature */}
-                <div className="absolute bottom-3 right-3 z-20 select-none bg-black/60 backdrop-blur-md px-3.5 py-1 rounded-sm border border-[#D4AF37]/30 shadow-lg">
+                <div className="absolute bottom-3 right-3 z-20 select-none bg-black/60 backdrop-blur-md px-3 sm:px-3.5 py-1 rounded-sm border border-[#D4AF37]/30 shadow-lg">
                   <span 
-                    className="text-3xl text-[#F2D8A7] drop-shadow-[0_0_12px_rgba(242,216,167,0.5)] transition-colors duration-300 group-hover:text-white"
+                    className="text-2xl sm:text-3xl text-[#F2D8A7] drop-shadow-[0_0_12px_rgba(242,216,167,0.5)] transition-colors duration-300 group-hover:text-white"
                     style={{ fontFamily: "'Herr Von Muellerhoff', cursive" }}
                   >
                     Suleman
@@ -292,7 +221,74 @@ export const AboutSection: FC = () => {
             </motion.div>
           </div>
 
-        </div>
+          {/* ================= 3. VERIFIED BIO PARAGRAPH (ORDER 3 ON MOBILE) ================= */}
+          <motion.p
+            variants={fadeUpVariants}
+            className="lg:col-span-7 lg:col-start-1 order-3 text-xs sm:text-sm md:text-[14.5px] font-light text-[#B3A497] leading-[1.85] tracking-wide mb-6 lg:mb-10 max-w-xl"
+            style={{ fontFamily: "'Montserrat', sans-serif" }}
+          >
+            I am <span className="text-[#F3DBB3] font-medium">Shaikh Suleman Daud</span>, an Electronics &amp; Telecommunication Engineering student specializing in embedded systems, IoT network architectures, and circuit design &amp; debugging. With a strong passion for space technology and real-time remote telemetry, I focus on building reliable, edge-powered hardware systems that solve critical real-world challenges.
+          </motion.p>
+
+          {/* ================= 4. ACHIEVEMENT METRICS GRID (ORDER 4 ON MOBILE) ================= */}
+          <motion.div 
+            variants={fadeUpVariants}
+            className="lg:col-span-7 lg:col-start-1 order-4 grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 pb-2 border-t border-[#8C6D4F]/25 w-full"
+          >
+            {/* Stat 1 */}
+            <div className="flex flex-col">
+              <span 
+                className="text-2xl sm:text-3xl font-light text-[#F4EBE2] tracking-tight uppercase"
+                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              >
+                Final Year
+              </span>
+              <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#A8988B] mt-0.5">
+                B.Tech E&amp;TC (MGM's COE)
+              </span>
+            </div>
+
+            {/* Stat 2 */}
+            <div className="flex flex-col">
+              <span 
+                className="text-2xl sm:text-3xl font-light text-[#D4AF37] tracking-tight uppercase"
+                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              >
+                Published
+              </span>
+              <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#A8988B] mt-0.5">
+                JOIREM Journal Author
+              </span>
+            </div>
+
+            {/* Stat 3 */}
+            <div className="flex flex-col">
+              <span 
+                className="text-2xl sm:text-3xl font-light text-[#F4EBE2] tracking-tight uppercase"
+                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              >
+                Ambassador
+              </span>
+              <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#A8988B] mt-0.5">
+                E-Cell, IIT Bombay
+              </span>
+            </div>
+
+            {/* Stat 4 */}
+            <div className="flex flex-col">
+              <span 
+                className="text-2xl sm:text-3xl font-light text-[#D4AF37] tracking-tight uppercase"
+                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              >
+                National
+              </span>
+              <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#A8988B] mt-0.5">
+                ISRO BAH, IETE, SIH, DIPEX
+              </span>
+            </div>
+          </motion.div>
+
+        </motion.div>
 
       </div>
     </section>

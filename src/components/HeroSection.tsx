@@ -48,7 +48,7 @@ export const HeroSection: FC = () => {
   }, []);
 
   return (
-    <section className="relative w-screen h-screen overflow-hidden bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black cursor-none">
+    <section className="relative w-screen min-h-screen md:h-screen overflow-x-hidden md:overflow-hidden bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black cursor-none">
       {/* ================= 1. MINIMAL CUSTOM CURSOR ================= */}
       {cursorPos.x >= 0 && (
         <motion.div
@@ -64,8 +64,8 @@ export const HeroSection: FC = () => {
         />
       )}
 
-      {/* ================= 2. FIXED HERO IMAGE LAYER WITH GOLDEN AURA ================= */}
-      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none bg-black flex items-center justify-end pr-4 sm:pr-8 md:pr-16 lg:pr-28 xl:pr-36">
+      {/* ================= 2. FIXED HERO IMAGE LAYER WITH GOLDEN AURA (DESKTOP) ================= */}
+      <div className="hidden md:flex fixed inset-0 z-0 overflow-hidden pointer-events-none bg-black flex items-center justify-end pr-4 sm:pr-8 md:pr-16 lg:pr-28 xl:pr-36">
         {/* Golden Spotlight Backdrop Effects behind Silhouette */}
         <div className="absolute right-12 md:right-32 lg:right-48 top-1/2 -translate-y-1/2 w-[34rem] h-[34rem] bg-[#D4AF37]/25 rounded-full blur-[140px] pointer-events-none" />
         <div className="absolute right-24 md:right-48 lg:right-64 top-1/3 w-[24rem] h-[24rem] bg-[#8C6D4F]/30 rounded-full blur-[120px] pointer-events-none" />
@@ -180,7 +180,7 @@ export const HeroSection: FC = () => {
             {/* Massive Condensed Headline */}
             <motion.div variants={fadeUpVariants} className="relative mb-3.5 select-none">
               <h1
-                className="text-6xl sm:text-7xl md:text-8xl lg:text-[6.8rem] xl:text-[7.4rem] tracking-tight uppercase leading-[0.83]"
+                className="text-5xl sm:text-7xl md:text-8xl lg:text-[6.8rem] xl:text-[7.4rem] tracking-tight uppercase leading-[0.85]"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
                 {/* Line 1 */}
@@ -258,6 +258,22 @@ export const HeroSection: FC = () => {
                 </span>
               </motion.a>
             </motion.div>
+
+            {/* Mobile Hero Image Container (Stacked Below Headline & CTAs on < md screens) */}
+            <motion.div
+              variants={fadeUpVariants}
+              className="flex md:hidden flex-col items-center justify-center w-full mt-8 mb-2 pointer-events-auto relative z-20"
+            >
+              <div className="relative flex items-center justify-center w-full max-w-[280px] sm:max-w-[340px] aspect-[4/5] overflow-hidden rounded-xl border border-[#8C6D4F]/40 bg-[#0E0C0A] shadow-[0_15px_40px_rgba(0,0,0,0.9)]">
+                <div className="absolute inset-0 bg-radial from-[#D4AF37]/25 to-transparent blur-xl pointer-events-none" />
+                <img
+                  src="/hero.png"
+                  alt="Shaikh Suleman Daud"
+                  className="w-full h-full object-contain filter brightness-95 contrast-105"
+                />
+              </div>
+            </motion.div>
+
           </motion.div>
         </div>
 
