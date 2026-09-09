@@ -1,95 +1,8 @@
 import type { FC } from 'react';
 import { motion } from 'framer-motion';
 import ScrollStack, { ScrollStackItem } from './ScrollStack';
+import { projectsData } from '../data/projects';
 
-interface Project {
-  number: string;
-  title: string;
-  category: string;
-  description: string;
-  githubUrl: string;
-  linkedinUrl: string;
-  tech: string[];
-  metrics: { label: string; value: string }[];
-}
-
-const projects: Project[] = [
-  {
-    number: '01',
-    title: 'Orbital Watch (Space Debris & Sustainability Tracking)',
-    category: 'SPACE TECHNOLOGY & ORBITAL SUSTAINABILITY',
-    description:
-      'An intelligent tracking and visualization framework designed to analyze space debris dynamics, orbit telemetry, and collision hazards to enhance space situational awareness.',
-    githubUrl: 'https://github.com/Shaikhs786/Orbital_Watch.git',
-    linkedinUrl: 'https://www.linkedin.com/posts/shaikhsulemandaud_spacetech-spacesustainability-orbitaldebris-activity-7497876025343905792-KnW9',
-    tech: ['Space-Tech', 'Python', 'Orbital Mechanics', 'Telemetry', 'Data Visualization'],
-    metrics: [
-      { label: 'DOMAIN', value: 'Space Situational Awareness' },
-      { label: 'CORE ENGINE', value: 'Python & Orbital Dynamics' },
-      { label: 'TELEMETRY', value: 'Debris & Hazard Analysis' },
-    ],
-  },
-  {
-    number: '02',
-    title: 'Wild Animal Detection & Alert System (Agri-Eye)',
-    category: 'SMART AGRICULTURE & EDGE VISION',
-    description:
-      'Automated farm intrusion monitoring system built using ESP32-CAM and PIR sensors. Captures motion-triggered snapshots and sends real-time alert notifications via Telegram API. Published in JOIREM Journal.',
-    githubUrl: 'https://github.com/Shaikhs786/Wild-Animal-Detection-Alert-System.git',
-    linkedinUrl: 'https://www.linkedin.com/posts/shaikhsulemandaud_iot-embeddedsystems-esp32-activity-7430580990986772480-YLU9',
-    tech: ['ESP32-CAM', 'PIR Sensor', 'Telegram API', 'Embedded C', 'Edge IoT'],
-    metrics: [
-      { label: 'PUBLICATION', value: 'JOIREM Journal' },
-      { label: 'HARDWARE', value: 'ESP32-CAM & PIR Sensors' },
-      { label: 'DISPATCH', value: 'Telegram Instant API' },
-    ],
-  },
-  {
-    number: '03',
-    title: 'IoT-Based Health Monitoring System (HealthGuard)',
-    category: 'HEALTHCARE TELEMETRY & REMOTE MONITORING',
-    description:
-      'Real-time patient vital sign tracker utilizing NodeMCU, DHT11, and pulse sensors to transmit biometric telemetries over HTTP to a Flask multi-client clinical dashboard. Presented at NLPC-26 IETE Pune.',
-    githubUrl: 'https://github.com/Shaikhs786/IoT-Health-Monitoring-System.git',
-    linkedinUrl: 'https://www.linkedin.com/posts/shaikhsulemandaud_iot-healthcareinnovation-nlpc2026-activity-7450937659562094592-LbUC',
-    tech: ['NodeMCU', 'Pulse Sensor', 'DHT11', 'Flask', 'HTTP Protocol', 'IoT'],
-    metrics: [
-      { label: 'RECOGNITION', value: 'NLPC-26 IETE Pune' },
-      { label: 'HARDWARE', value: 'NodeMCU ESP8266' },
-      { label: 'DASHBOARD', value: 'Flask Multi-Client HTTP' },
-    ],
-  },
-  {
-    number: '04',
-    title: 'Bharatiya Antariksh Hackathon 2026 (ISRO Proposal)',
-    category: 'SPACE-TECH & REMOTE SENSING',
-    description:
-      'Formulated and submitted a technical proposal for national space technology problem statements organized by ISRO & Hack2skill, focusing on satellite data integration and intelligent monitoring.',
-    githubUrl: 'https://github.com/Shaikhs786',
-    linkedinUrl: 'https://www.linkedin.com/posts/shaikhsulemandaud_isro-bah2026-bhartiyaantarikshhackathon-activity-7479846222405677056-ckA_',
-    tech: ['ISRO BAH 2026', 'Remote Sensing', 'System Architecture', 'Space-Tech'],
-    metrics: [
-      { label: 'ORGANIZER', value: 'ISRO & Hack2skill' },
-      { label: 'LEVEL', value: 'National Space Hackathon' },
-      { label: 'FOCUS', value: 'Satellite Data Integration' },
-    ],
-  },
-  {
-    number: '05',
-    title: 'Hardware Security & Laser Defense System',
-    category: 'EMBEDDED SYSTEMS & SECURITY AUTOMATION',
-    description:
-      'Optoelectronic intruder alarm network leveraging laser diode transmitters, photo-sensors, and microcontroller logic for perimeter intrusion tracking and instant acoustic alarms.',
-    githubUrl: 'https://github.com/Shaikhs786/Laser-Security-System.git',
-    linkedinUrl: 'https://www.linkedin.com/in/shaikhsulemandaud/',
-    tech: ['Embedded Systems', 'Sensor Interfacing', 'Circuit Design', 'Microcontrollers'],
-    metrics: [
-      { label: 'HARDWARE', value: 'Laser Diode & Photo Sensors' },
-      { label: 'CIRCUIT', value: 'Microcontroller Logic' },
-      { label: 'RESPONSE', value: 'Instant Acoustic Alarm' },
-    ],
-  },
-];
 
 export const ProjectsSection: FC = () => {
   return (
@@ -161,7 +74,7 @@ export const ProjectsSection: FC = () => {
           baseScale={0.88}
           useWindowScroll={true}
         >
-          {projects.map((project) => (
+          {projectsData.map((project) => (
             <ScrollStackItem key={project.title}>
               <div className="relative w-full rounded-2xl border border-[#8C6D4F]/50 bg-[#0E0C0A] p-8 sm:p-12 shadow-[0_25px_70px_rgba(0,0,0,0.98)] group overflow-hidden transition-colors duration-500 hover:border-[#D4AF37]">
                 
@@ -256,7 +169,7 @@ export const ProjectsSection: FC = () => {
                         className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-3.5 border border-[#8C6D4F] bg-[#16120E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#EAD8C7] hover:text-black text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.1)]"
                         style={{ fontFamily: "'Montserrat', sans-serif" }}
                       >
-                        <span>GITHUB REPO</span>
+                        <span>{project.githubLabel || 'GITHUB REPO'}</span>
                         <span className="text-xs">↗</span>
                       </a>
 
@@ -267,7 +180,7 @@ export const ProjectsSection: FC = () => {
                         className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-3.5 border border-[#8C6D4F]/50 bg-[#0A0806] hover:border-[#D4AF37] hover:bg-[#1C1610] text-[#BFA895] hover:text-[#F7E7C4] text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300"
                         style={{ fontFamily: "'Montserrat', sans-serif" }}
                       >
-                        <span>LINKEDIN POST</span>
+                        <span>{project.linkedinLabel || 'LINKEDIN POST'}</span>
                         <span className="text-xs">↗</span>
                       </a>
                     </div>

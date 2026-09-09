@@ -1,44 +1,7 @@
 import { useRef, type FC } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
+import { timelineData } from '../data/experience';
 
-interface RouteStop {
-  id: string;
-  year: string;
-  title: string;
-  organization: string;
-  description: string;
-}
-
-const journey: RouteStop[] = [
-  {
-    id: '01',
-    year: '2023 - 2027',
-    title: 'B.TECH IN ELECTRONICS & TELECOMMUNICATION',
-    organization: "MGM'S COLLEGE OF ENGINEERING, NANDED",
-    description: 'Final-year student specializing in embedded architectures, IoT network systems, circuit debugging, and space technology exploration.',
-  },
-  {
-    id: '02',
-    year: 'INTERNSHIPS',
-    title: 'IOT & VLSI ENGINEERING INTERN',
-    organization: 'CODEALPHA & VLSI TRAINING PROGRAM',
-    description: 'Engineered embedded IoT hardware prototypes and multi-sensor systems at CodeAlpha. Completed a 1-month intensive internship in VLSI & Digital Electronics.',
-  },
-  {
-    id: '03',
-    year: 'LEADERSHIP',
-    title: 'CAMPUS AMBASSADOR & TECHNICAL MENTOR',
-    organization: 'E-CELL, IIT BOMBAY',
-    description: 'Represented E-Cell, IIT Bombay as Campus Ambassador. Conducted hands-on interactive IoT and embedded systems workshops for junior engineering students.',
-  },
-  {
-    id: '04',
-    year: 'MILESTONES',
-    title: 'PUBLISHED AUTHOR & ISRO BAH PARTICIPANT',
-    organization: 'JOIREM JOURNAL, ISRO, IETE PUNE, SIH, DIPEX',
-    description: 'Published Agri-Eye IoT research paper in JOIREM Journal. Formulated ISRO BAH 2026 national proposal, earned NLPC-26 Certificate from IETE Pune, and participated in SIH & DIPEX.',
-  },
-];
 
 export const ExperienceSection: FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -112,7 +75,7 @@ export const ExperienceSection: FC = () => {
           />
 
           <div className="space-y-12">
-            {journey.map((stop, idx) => (
+            {timelineData.map((stop, idx) => (
               <motion.div
                 key={stop.id}
                 initial={{ opacity: 0, x: -15 }}

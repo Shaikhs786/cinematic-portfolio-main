@@ -6,7 +6,7 @@ const bentoCategories = [
   {
     title: 'MICROCONTROLLERS & HARDWARE',
     badge: 'EMBEDDED HARDWARE',
-    items: ['Arduino Uno', 'ESP32', 'ESP32-CAM', 'ESP8266 (NodeMCU)', 'IC555', 'Circuit Debugging & PCB Prototyping'],
+    items: ['ARDUINO UNO', 'ESP32', 'ESP32-CAM', 'ESP8266 (NODEMCU)', 'IC555', 'CIRCUIT DEBUGGING & PCB PROTOTYPING'],
     description: 'Hands-on expertise in microcontroller programming, optoelectronic circuit debugging, sensor interfacing, and rapid PCB hardware prototyping.',
     stat: 'HARDWARE CORE',
     colSpan: 'lg:col-span-7',
@@ -14,7 +14,7 @@ const bentoCategories = [
   {
     title: 'SENSOR NETWORKS & INTERFACING',
     badge: 'SENSOR MATRIX',
-    items: ['Ultrasonic', 'PIR', 'RFID', 'Pulse Sensor', 'DHT11', 'IR', 'Turbidity', 'Soil Moisture', 'LDR', 'Optoelectronics'],
+    items: ['ULTRASONIC', 'PIR', 'RFID', 'PULSE SENSOR', 'DHT11', 'IR', 'TURBIDITY', 'SOIL MOISTURE', 'LDR', 'OPTOELECTRONICS'],
     description: 'Interfacing analog/digital sensors for agricultural monitoring, biometric telemetry, perimeter defense, and environmental data logging.',
     stat: 'REAL-TIME SENSING',
     colSpan: 'lg:col-span-5',
@@ -22,7 +22,7 @@ const bentoCategories = [
   {
     title: 'PROGRAMMING & FIRMWARE',
     badge: 'FIRMWARE & CODE',
-    items: ['C', 'Embedded C', 'Python', 'MATLAB', 'Arduino IDE'],
+    items: ['C', 'EMBEDDED C', 'PYTHON', 'MATLAB', 'ARDUINO IDE'],
     description: 'Writing low-level firmware in C/Embedded C, algorithm analysis in Python/MATLAB, and automated hardware control scripts.',
     stat: 'LOW-LATENCY LOGIC',
     colSpan: 'lg:col-span-5',
@@ -30,7 +30,7 @@ const bentoCategories = [
   {
     title: 'PROTOCOLS, IOT & PLATFORMS',
     badge: 'EDGE TELEMETRY',
-    items: ['IoT', 'Wi-Fi Protocols', 'HTTP', 'Telegram API', 'Blynk', 'Flask (Basic)', 'GitHub', 'Edge Telemetry'],
+    items: ['IOT', 'MQTT', 'HTTP REST APIS', 'UART', 'I2C', 'WI-FI PROTOCOLS', 'TELEGRAM API', 'FLASK (BASIC)', 'GITHUB'],
     description: 'Architecting IoT communication pipelines, HTTP/Wi-Fi remote telemetry, automated API bot dispatches, and version control.',
     stat: 'CONNECTED EDGE',
     colSpan: 'lg:col-span-7',
