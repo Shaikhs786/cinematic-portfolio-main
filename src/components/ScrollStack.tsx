@@ -5,13 +5,17 @@ import './ScrollStack.css';
 export interface ScrollStackItemProps {
   children: ReactNode;
   itemClassName?: string;
+  id?: string;
 }
 
 export const ScrollStackItem: FC<ScrollStackItemProps> = ({
   children,
   itemClassName = '',
+  id,
 }) => (
-  <div className={`scroll-stack-card ${itemClassName}`.trim()}>{children}</div>
+  <div id={id} className={`scroll-stack-card ${itemClassName}`.trim()}>
+    {children}
+  </div>
 );
 
 export interface ScrollStackProps {

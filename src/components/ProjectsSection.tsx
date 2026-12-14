@@ -22,7 +22,7 @@ export const ProjectsSection: FC = () => {
   return (
     <section
       id="projects"
-      className="relative w-full bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black pt-20 pb-32 px-6 sm:px-12 lg:px-20"
+      className="relative z-10 w-full bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black pt-20 pb-32 md:pb-48 px-6 sm:px-12 lg:px-20 overflow-hidden"
     >
       {/* Scroll anchor alias for legacy links */}
       <div id="work" className="absolute top-0 left-0" />
@@ -78,6 +78,61 @@ export const ProjectsSection: FC = () => {
           </p>
         </motion.div>
 
+        {/* Project Quick-Jump Index Grid */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-12"
+        >
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[#8C6D4F]">
+              // PROJECT QUICK-JUMP INDEX
+            </span>
+            <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-[#A8988B]">
+              {projectsData.length} SYSTEMS
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {projectsData.map((project) => (
+              <button
+                key={`index-${project.number}`}
+                type="button"
+                onClick={() => {
+                  const target = document.getElementById(`project-${project.number}`);
+                  target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="group relative flex flex-col justify-between text-left p-4 rounded-sm border border-amber-500/20 hover:border-amber-400/70 bg-black/60 backdrop-blur-sm transition-all duration-300 cursor-pointer hover:shadow-[0_10px_28px_rgba(212,175,55,0.12)]"
+              >
+                {/* Top Row: Index & Down-Right Arrow */}
+                <div className="flex items-center justify-between w-full mb-2">
+                  <span className="text-xs font-mono font-bold text-[#D4AF37]">
+                    {project.number}
+                  </span>
+                  <span className="text-xs font-mono text-[#8C6D4F] group-hover:text-[#F7E7C4] group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-all duration-300">
+                    ↘
+                  </span>
+                </div>
+
+                {/* Project Title (Max 2 lines) */}
+                <h3
+                  className="text-sm font-bold uppercase tracking-wide text-white group-hover:text-[#F7E7C4] transition-colors line-clamp-2 leading-snug mb-2"
+                  style={{ fontFamily: "'Montserrat', sans-serif" }}
+                >
+                  {project.title}
+                </h3>
+
+                {/* Short Domain Tag */}
+                <span className="text-[10px] font-mono tracking-[0.18em] uppercase text-[#A8988B] group-hover:text-[#C99E5D] transition-colors">
+                  {project.shortTag || project.category}
+                </span>
+              </button>
+            ))}
+          </div>
+        </motion.div>
+
         {/* React Bits Stacking Deck */}
         <ScrollStack
           itemDistance={20}
@@ -89,7 +144,11 @@ export const ProjectsSection: FC = () => {
           useWindowScroll={true}
         >
           {projectsData.map((project) => (
-            <ScrollStackItem key={project.title}>
+            <ScrollStackItem
+              key={project.title}
+              id={`project-${project.number}`}
+              itemClassName="scroll-mt-24"
+            >
               <div className="relative w-full rounded-2xl border border-[#8C6D4F]/50 bg-[#0E0C0A] p-8 sm:p-12 shadow-[0_25px_70px_rgba(0,0,0,0.98)] group overflow-hidden transition-colors duration-500 hover:border-[#D4AF37]">
                 
                 {/* Top Gold Border Light Flare */}

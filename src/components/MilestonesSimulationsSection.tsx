@@ -32,7 +32,7 @@ export const MilestonesSimulationsSection: FC = () => {
   return (
     <section
       id="milestones-simulations"
-      className="relative w-full bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black pt-10 pb-28 px-6 sm:px-12 lg:px-20 overflow-hidden"
+      className="relative z-20 w-full bg-[#0a0a0a] text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black pt-24 md:pt-32 pb-28 px-6 sm:px-12 lg:px-20 overflow-hidden"
     >
       {/* Studio Ambient Glows */}
       <div className="absolute top-1/4 left-1/4 w-[32rem] h-[32rem] bg-[#D4AF37]/5 rounded-full blur-[170px] pointer-events-none" />

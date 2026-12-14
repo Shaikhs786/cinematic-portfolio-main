@@ -23,6 +23,7 @@ export interface Project {
   number: string;
   title: string;
   category: string;
+  shortTag?: string;
   timeline?: string;
   description: string;
   keyMetricsStrip?: string[];
@@ -40,6 +41,7 @@ export const projectsData: Project[] = [
     number: '01',
     title: 'CARDIOEDGE — EDGE-AI ECG ARRHYTHMIA DETECTOR',
     category: 'EMBEDDED SYSTEMS & TINYML // HARDWARE + EDGE AI',
+    shortTag: 'STM32 • TINYML',
     timeline: 'DEC 2026',
     description:
       'Standalone, fully offline real-time ECG arrhythmia detection running on an STM32F103C8T6 ("Blue Pill") with < 25 ms on-chip inference latency and 96.40% test accuracy.',
@@ -112,6 +114,7 @@ export const projectsData: Project[] = [
     number: '02',
     title: 'AAPADAMITRA (IoT Dam Safety & Telemetry System)',
     category: 'HYDROLOGICAL TELEMETRY & DAM SAFETY',
+    shortTag: 'IOT TELEMETRY • ESP32',
     description:
       'Multi-sensor hydrological telemetry node built on ESP32 & Arduino. Monitors turbidity, reservoir water level, soil moisture, and pH levels, packaging metrics into structured JSON strings dispatched over HTTP REST with sub-2s latency directly to automated cloud sheets. Presented at DIPEX & Visiotech.',
     githubUrl: 'https://github.com/Shaikhs786/IoT-Dam-Monitoring-Firmware.git',
@@ -129,6 +132,7 @@ export const projectsData: Project[] = [
     number: '03',
     title: 'ORBITAL WATCH (SPACE SITUATIONAL AWARENESS)',
     category: 'SPACE-TECH & SATELLITE ORBITAL DYNAMICS',
+    shortTag: 'SPACE-TECH • ORBITAL',
     description:
       'Telemetry-driven space situational awareness framework designed to visualize Low Earth Orbit (LEO) space debris trajectories, model collision hazards, and evaluate Kessler syndrome risks. Presented at SPACE AXPO 2026, MIT-WPU Pune.',
     githubUrl: 'https://github.com/Shaikhs786/Orbital_Watch.git',
@@ -146,6 +150,7 @@ export const projectsData: Project[] = [
     number: '04',
     title: 'WILD ANIMAL DETECTION & ALERT SYSTEM (AGRI-EYE)',
     category: 'SMART AGRICULTURE & EDGE VISION',
+    shortTag: 'EDGE VISION • ESP32-CAM',
     description:
       'Edge vision intruder monitoring node combining ESP32-CAM and PIR motion sensing. Captures intrusion snapshots under 2-second alert latency and dispatches real-time telemetry alerts via Telegram Bot API. Co-authored research published in JOIREM Journal.',
     githubUrl: 'https://github.com/Shaikhs786/Wild-Animal-Detection-Alert-System.git',
@@ -163,6 +168,7 @@ export const projectsData: Project[] = [
     number: '05',
     title: 'IOT-BASED HEALTH MONITORING SYSTEM (HEALTHGUARD)',
     category: 'HEALTHCARE TELEMETRY & REMOTE MONITORING',
+    shortTag: 'BIOMETRIC IOT • FLASK',
     description:
       'Continuous patient vitals acquisition system using NodeMCU ESP8266, optical pulse sensors, and DHT11. Streams real-time biometric telemetry over HTTP at 5-second intervals to a multi-client Flask dashboard. Presented at NLPC-26 IETE Pune.',
     githubUrl: 'https://github.com/Shaikhs786/IoT-Health-Monitoring-System.git',
@@ -180,6 +186,7 @@ export const projectsData: Project[] = [
     number: '06',
     title: 'FARM-TO-FORTUNE: EDGE-AI AGRI TELEMETRY (SIH 2026)',
     category: 'AGRI-TECH & LOW-LATENCY TELEMETRY PIPELINES',
+    shortTag: 'AGRI-TECH • MQTT/HTTP',
     description:
       'Intelligent telemetry acquisition ecosystem architected for Smart India Hackathon. Deploys ESP32-CAM, capacitive soil moisture arrays, and NEO-6M GPS modules across MQTT and HTTP data pipelines for synchronized field-to-cloud telemetry.',
     githubUrl: 'https://github.com/Shaikhs786',
@@ -197,6 +204,7 @@ export const projectsData: Project[] = [
     number: '07',
     title: 'IOT SMART PURSE & ANTI-THEFT TRACKER',
     category: 'EMBEDDED ASSET PROTECTION & TRACKING',
+    shortTag: 'RFID • ASSET SECURITY',
     description:
       'Compact personal security and tracking accessory using NodeMCU ESP8266 and an RC522 RFID reader module. Identifies tagged valuables inside the bag, prevents misplaced items, and transmits unauthorized opening alerts over local Wi-Fi. Developed for Hackspectra competition.',
     githubUrl: 'https://github.com/Shaikhs786',
@@ -214,6 +222,7 @@ export const projectsData: Project[] = [
     number: '08',
     title: 'LASER-BASED SECURITY & PERIMETER DEFENSE (ARDUINO NANO)',
     category: 'OPTOELECTRONIC SECURITY & HARDWARE INTERFACING',
+    shortTag: 'OPTOELECTRONICS • NANO',
     description:
       'Rapid-response optoelectronic perimeter alarm using an Arduino Nano, modulated laser diode transmitters, and photo-receiver arrays. Configured hardware interrupt routines to trigger instant acoustic alarms upon beam interruption.',
     githubUrl: 'https://github.com/Shaikhs786/Laser-Security-System.git',
@@ -231,6 +240,7 @@ export const projectsData: Project[] = [
     number: '09',
     title: 'SMART SHOES FOR VISUALLY IMPAIRED ASSISTANCE',
     category: 'ASSISTIVE HARDWARE & WEARABLE ELECTRONICS',
+    shortTag: 'ASSISTIVE WEARABLE',
     description:
       'Wearable assistive footwear built for visually impaired mobility. Integrates ultrasonic distance sensors with micro-vibration haptic motors and acoustic buzzers, providing directional tactile feedback as obstacle proximity changes.',
     githubUrl: 'https://github.com/Shaikhs786',
@@ -248,6 +258,7 @@ export const projectsData: Project[] = [
     number: '10',
     title: 'AUTONOMOUS LINE-FOLLOWING ROBOT',
     category: 'EMBEDDED ROBOTICS & CLOSED-LOOP CONTROL',
+    shortTag: 'EMBEDDED ROBOTICS • PWM',
     description:
       'High-precision wheeled autonomous robot powered by Arduino Nano. Interfaced an array of infrared reflectance sensors with differential motor drive PWM control, calibrated for low-latency trajectory correction on competitive racing tracks.',
     githubUrl: 'https://github.com/Shaikhs786',

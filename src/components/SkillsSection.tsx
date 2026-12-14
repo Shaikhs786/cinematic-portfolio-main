@@ -6,34 +6,81 @@ const bentoCategories = [
   {
     title: 'MICROCONTROLLERS & HARDWARE',
     badge: 'EMBEDDED HARDWARE',
-    items: ['ARDUINO UNO', 'ESP32', 'ESP32-CAM', 'ESP8266 (NODEMCU)', 'IC555', 'CIRCUIT DEBUGGING & PCB PROTOTYPING'],
-    description: 'Hands-on expertise in microcontroller programming, optoelectronic circuit debugging, sensor interfacing, and rapid PCB hardware prototyping.',
+    items: [
+      'STM32F103 (ARM CORTEX-M3)',
+      'ESP32',
+      'ESP32-CAM',
+      'ESP8266 (NODEMCU)',
+      'ARDUINO UNO',
+      'ARDUINO NANO',
+      'IC555',
+      'CIRCUIT DEBUGGING & PCB PROTOTYPING',
+    ],
+    description:
+      'Hands-on expertise in 32-bit ARM & Wi-Fi microcontroller architectures, biomedical/optoelectronic circuit debugging, sensor interfacing, and rapid hardware prototyping.',
     stat: 'HARDWARE CORE',
-    colSpan: 'lg:col-span-7',
   },
   {
     title: 'SENSOR NETWORKS & INTERFACING',
     badge: 'SENSOR MATRIX',
-    items: ['ULTRASONIC', 'PIR', 'RFID', 'PULSE SENSOR', 'DHT11', 'IR', 'TURBIDITY', 'SOIL MOISTURE', 'LDR', 'OPTOELECTRONICS'],
-    description: 'Interfacing analog/digital sensors for agricultural monitoring, biometric telemetry, perimeter defense, and environmental data logging.',
+    items: [
+      'AD8232 (ECG FRONT-END)',
+      'INA219 (CURRENT/POWER)',
+      'MPU6050 (IMU)',
+      'SSD1306 OLED',
+      'ULTRASONIC',
+      'PIR',
+      'RFID',
+      'PULSE SENSOR',
+      'DHT11',
+      'IR',
+      'SOIL MOISTURE',
+      'LDR',
+      'OPTOELECTRONICS',
+    ],
+    description:
+      'Interfacing analog/digital biomedical, power, and environmental sensors for real-time telemetry, edge diagnostics, and perimeter defense.',
     stat: 'REAL-TIME SENSING',
-    colSpan: 'lg:col-span-5',
   },
   {
     title: 'PROGRAMMING & FIRMWARE',
     badge: 'FIRMWARE & CODE',
-    items: ['C', 'EMBEDDED C', 'PYTHON', 'MATLAB', 'ARDUINO IDE'],
-    description: 'Writing low-level firmware in C/Embedded C, algorithm analysis in Python/MATLAB, and automated hardware control scripts.',
+    items: [
+      'C',
+      'EMBEDDED C',
+      'TINYML / EDGE AI (INT8)',
+      '1D-CNN / TFLITE MICRO',
+      'STM32CUBEIDE',
+      'PYTHON',
+      'MATLAB',
+      'VS CODE',
+      'ARDUINO IDE',
+    ],
+    description:
+      'Writing bare-metal/HAL firmware in C/Embedded C, deploying INT8 quantized TinyML models on microcontrollers, and algorithm analysis in Python/MATLAB.',
     stat: 'LOW-LATENCY LOGIC',
-    colSpan: 'lg:col-span-5',
   },
   {
     title: 'PROTOCOLS, IOT & PLATFORMS',
     badge: 'EDGE TELEMETRY',
-    items: ['IOT', 'MQTT', 'HTTP REST APIS', 'UART', 'I2C', 'WI-FI PROTOCOLS', 'TELEGRAM API', 'FLASK (BASIC)', 'GITHUB'],
-    description: 'Architecting IoT communication pipelines, HTTP/Wi-Fi remote telemetry, automated API bot dispatches, and version control.',
+    items: [
+      'UART',
+      'I2C',
+      'SPI',
+      'ADC / INTERRUPTS',
+      'IOT',
+      'MQTT',
+      'HTTP REST APIS',
+      'WI-FI PROTOCOLS',
+      'BLYNK IOT',
+      'TELEGRAM API',
+      'FLASK (BASIC)',
+      'GIT',
+      'GITHUB',
+    ],
+    description:
+      'Architecting offline-first edge pipelines, low-level serial bus communication, HTTP/MQTT remote telemetry, and Git version control.',
     stat: 'CONNECTED EDGE',
-    colSpan: 'lg:col-span-7',
   },
 ];
 
@@ -119,7 +166,7 @@ export const SkillsSection: FC = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch"
         >
           {bentoCategories.map((block, idx) => (
             <motion.div
@@ -128,7 +175,7 @@ export const SkillsSection: FC = () => {
               onMouseEnter={() => setHoveredIdx(idx)}
               onMouseLeave={() => setHoveredIdx(null)}
               whileHover={{ y: -5, transition: { duration: 0.25 } }}
-              className={`${block.colSpan} relative p-8 sm:p-9 rounded-sm border border-[#8C6D4F]/35 bg-[#100D0B]/85 backdrop-blur-xl overflow-hidden transition-all duration-500 hover:border-[#D4AF37]/80 hover:shadow-[0_16px_45px_rgba(212,175,55,0.14)] cursor-pointer group`}
+              className="h-full flex flex-col justify-between relative p-8 sm:p-9 rounded-sm border border-[#8C6D4F]/35 bg-[#100D0B]/85 backdrop-blur-xl overflow-hidden transition-all duration-500 hover:border-[#D4AF37]/80 hover:shadow-[0_16px_45px_rgba(212,175,55,0.14)] cursor-pointer group"
             >
               {/* Top Subtle Border Highlight */}
               <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -137,31 +184,33 @@ export const SkillsSection: FC = () => {
               <div className="absolute top-0 left-0 w-3 h-3 border-t border-l border-[#D4AF37]/40 group-hover:border-[#D4AF37] transition-colors duration-300" />
               <div className="absolute bottom-0 right-0 w-3 h-3 border-b border-r border-[#D4AF37]/40 group-hover:border-[#D4AF37] transition-colors duration-300" />
 
-              {/* Card Meta Header */}
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[#D4AF37] group-hover:text-[#F3DBB3] transition-colors">
-                  {block.badge}
-                </span>
-                <span className="text-[10px] font-mono px-2.5 py-0.5 border border-[#8C6D4F]/40 text-[#C4B5A5] bg-[#17130F] group-hover:border-[#D4AF37]/50 group-hover:text-white transition-all">
-                  {block.stat}
-                </span>
+              <div>
+                {/* Card Meta Header */}
+                <div className="flex items-center justify-between mb-4">
+                  <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[#D4AF37] group-hover:text-[#F3DBB3] transition-colors">
+                    {block.badge}
+                  </span>
+                  <span className="text-[10px] font-mono px-2.5 py-0.5 border border-[#8C6D4F]/40 text-[#C4B5A5] bg-[#17130F] group-hover:border-[#D4AF37]/50 group-hover:text-white transition-all">
+                    {block.stat}
+                  </span>
+                </div>
+
+                {/* Title */}
+                <h3
+                  className="text-3xl sm:text-4xl font-normal tracking-wide text-white mb-3 group-hover:text-[#F7E7C4] transition-colors"
+                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                >
+                  {block.title}
+                </h3>
+
+                {/* Description */}
+                <p
+                  className="text-xs sm:text-sm text-[#A8988B] font-light leading-relaxed mb-7 max-w-xl group-hover:text-[#D5CBC0] transition-colors"
+                  style={{ fontFamily: "'Montserrat', sans-serif" }}
+                >
+                  {block.description}
+                </p>
               </div>
-
-              {/* Title */}
-              <h3
-                className="text-3xl sm:text-4xl font-normal tracking-wide text-white mb-3 group-hover:text-[#F7E7C4] transition-colors"
-                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-              >
-                {block.title}
-              </h3>
-
-              {/* Description */}
-              <p
-                className="text-xs sm:text-sm text-[#A8988B] font-light leading-relaxed mb-7 max-w-xl group-hover:text-[#D5CBC0] transition-colors"
-                style={{ fontFamily: "'Montserrat', sans-serif" }}
-              >
-                {block.description}
-              </p>
 
               {/* Interactive Tag Chips */}
               <div className="flex flex-wrap gap-2 pt-4 border-t border-[#8C6D4F]/20">
