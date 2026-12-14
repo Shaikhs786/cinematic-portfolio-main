@@ -1,5 +1,5 @@
-import { useState, useEffect, type FC } from 'react';
-import { motion } from 'framer-motion';
+import { useState, useEffect, type FC, type MouseEvent as ReactMouseEvent } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import watermarkImg from '../assets/watermark.png';
 
@@ -29,15 +29,27 @@ const fadeUpVariants: Variants = {
 
 const navItems = [
   { name: 'ABOUT', href: '#about' },
+  { name: 'RESEARCH', href: '#publications' },
   { name: 'PROJECTS', href: '#projects' },
+  { name: 'CERTIFICATES', href: '#certifications' },
   { name: 'SKILLS', href: '#skills' },
-  { name: 'EXPERIENCE', href: '#experience' },
   { name: 'CONTACT', href: '#contact' },
 ];
 
 export const HeroSection: FC = () => {
   const [cursorPos, setCursorPos] = useState({ x: -100, y: -100 });
   const [isHovered, setIsHovered] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleNavClick = (e: ReactMouseEvent<HTMLAnchorElement>, href: string) => {
+    const id = href.replace('#', '');
+    const target = document.getElementById(id);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    setMobileMenuOpen(false);
+  };
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -115,49 +127,101 @@ export const HeroSection: FC = () => {
       <div className="relative z-10 flex flex-col justify-between h-full w-full px-6 sm:px-12 lg:px-16 pt-6 pb-8 pointer-events-none">
         
         {/* Navigation Bar */}
-        <header className="relative flex items-center justify-between w-full pointer-events-auto">
+        <header className="relative z-40 flex items-center justify-between gap-4 w-full pointer-events-auto">
           <a
             href="#"
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
-            className="text-xs sm:text-sm font-semibold tracking-[0.35em] uppercase text-[#EAD8C7] hover:opacity-75 transition-opacity"
+            className="whitespace-nowrap shrink-0 text-[11px] sm:text-xs xl:text-sm font-semibold tracking-[0.2em] sm:tracking-[0.26em] uppercase text-[#EAD8C7] hover:opacity-75 transition-opacity"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
-            SULEMAN.
+            SHAIKH SULEMAN DAUD<span className="text-[#D4AF37]">.</span>
           </a>
 
-          {/* Navigation Links */}
+          {/* Desktop Center Navigation Links */}
           <nav
-            className="hidden md:flex items-center space-x-8 lg:space-x-10 text-[11px] tracking-[0.28em] font-light uppercase text-[#C4B5A5] absolute left-1/2 -translate-x-1/2"
+            className="hidden lg:flex items-center justify-center gap-4 lg:gap-6 text-[11px] tracking-[0.18em] font-light uppercase text-[#C4B5A5] whitespace-nowrap"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
+            aria-label="Primary navigation"
           >
             {navItems.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
-                className="relative group py-1 transition-colors duration-300 hover:text-[#FFF5EB]"
+                className="relative group py-1 transition-colors duration-300 hover:text-[#FFF5EB] whitespace-nowrap"
               >
                 {item.name}
-                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#D4AF37]/50 transition-all duration-300 group-hover:w-full" />
+                <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-[#D4AF37]/60 transition-all duration-300 group-hover:w-full" />
               </a>
             ))}
           </nav>
 
-          {/* Right Action */}
-          <a
-            href="#contact"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            className="group flex items-center space-x-2 text-[11px] tracking-[0.24em] font-light uppercase py-2 px-4 border border-[#8C6D4F]/50 hover:border-[#D4AF37] text-[#EAD8C7] transition-all duration-300 backdrop-blur-sm ml-auto md:ml-0"
-            style={{ fontFamily: "'Montserrat', sans-serif" }}
-          >
-            <span>LET&apos;S TALK</span>
-            <span className="transform transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-xs">
-              ↗
-            </span>
-          </a>
+          {/* Right Actions: CTA + Mobile Menu Toggle */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <a
+              href="#contact"
+              onClick={(e) => handleNavClick(e, '#contact')}
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
+              className="group hidden sm:inline-flex items-center space-x-2 text-[11px] tracking-[0.2em] font-light uppercase py-2 px-4 border border-[#8C6D4F]/50 hover:border-[#D4AF37] text-[#EAD8C7] transition-all duration-300 backdrop-blur-sm whitespace-nowrap"
+              style={{ fontFamily: "'Montserrat', sans-serif" }}
+            >
+              <span>LET&apos;S TALK</span>
+              <span className="transform transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 text-xs">
+                ↗
+              </span>
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label="Toggle navigation menu"
+              className="lg:hidden inline-flex items-center justify-center w-9 h-9 border border-[#8C6D4F]/50 hover:border-[#D4AF37] bg-black/60 backdrop-blur-sm text-[#EAD8C7] transition-colors cursor-pointer"
+            >
+              <span className="text-xs font-mono leading-none">
+                {mobileMenuOpen ? '✕' : '☰'}
+              </span>
+            </button>
+          </div>
+
+          {/* Mobile / Tablet Navigation Drawer */}
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <motion.nav
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
+                className="lg:hidden absolute top-full left-0 right-0 mt-3 p-4 rounded-sm border border-[#D4AF37]/40 bg-[#0E0C0A]/95 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.95)] flex flex-col gap-1"
+                style={{ fontFamily: "'Montserrat', sans-serif" }}
+                aria-label="Mobile navigation"
+              >
+                {navItems.map((item) => (
+                  <a
+                    key={`mobile-${item.name}`}
+                    href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className="flex items-center justify-between px-3 py-2.5 text-[11px] tracking-[0.2em] uppercase text-[#C4B5A5] hover:text-[#F7E7C4] hover:bg-[#17130E] border-b border-[#8C6D4F]/15 last:border-b-0 transition-colors"
+                  >
+                    <span>{item.name}</span>
+                    <span className="text-[10px] font-mono text-[#D4AF37]">↗</span>
+                  </a>
+                ))}
+                <a
+                  href="#contact"
+                  onClick={(e) => handleNavClick(e, '#contact')}
+                  className="sm:hidden mt-2 flex items-center justify-center space-x-2 py-2.5 px-4 border border-[#8C6D4F]/60 hover:border-[#D4AF37] bg-[#16120E] text-[#EAD8C7] text-[11px] tracking-[0.2em] uppercase transition-colors"
+                >
+                  <span>LET&apos;S TALK</span>
+                  <span className="text-xs">↗</span>
+                </a>
+              </motion.nav>
+            )}
+          </AnimatePresence>
         </header>
 
         {/* Main Hero Row */}
