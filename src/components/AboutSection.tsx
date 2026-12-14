@@ -227,7 +227,7 @@ export const AboutSection: FC = () => {
             className="lg:col-span-7 lg:col-start-1 order-3 text-xs sm:text-sm md:text-[14.5px] font-light text-[#B3A497] leading-[1.85] tracking-wide mb-6 lg:mb-10 max-w-xl"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
-            I am <span className="text-[#F3DBB3] font-medium">Shaikh Suleman Daud</span>, an Electronics &amp; Telecommunication Engineering student specializing in embedded systems, IoT network architectures, and circuit design &amp; debugging. With a strong passion for space technology and real-time remote telemetry, I focus on building reliable, edge-powered hardware systems that solve critical real-world challenges.
+            I am <span className="text-[#F3DBB3] font-medium">Shaikh Suleman Daud</span>, an Electronics &amp; Telecommunication Engineering student specializing in embedded systems, IoT network architectures, and circuit design &amp; debugging. With a strong passion for space technology and real-time remote telemetry, I focus on building reliable, edge-powered hardware systems that solve critical real-world challenges. Additionally, I served as a <span className="text-[#F3DBB3] font-medium">Student Technical Coordinator</span> for the <span className="text-[#F3DBB3] font-medium">Smart India Hackathon (SIH) 2026 Internal Hackathon</span> at MGM&apos;s College of Engineering, Nanded, managing multi-track technical setups and live event workflows.
           </motion.p>
 
           {/* ================= 4. ACHIEVEMENT METRICS GRID (ORDER 4 ON MOBILE) ================= */}
@@ -267,10 +267,10 @@ export const AboutSection: FC = () => {
                 className="text-2xl sm:text-3xl font-light text-[#F4EBE2] tracking-tight uppercase"
                 style={{ fontFamily: "'Bebas Neue', sans-serif" }}
               >
-                Ambassador
+                Leadership
               </span>
               <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#A8988B] mt-0.5">
-                E-Cell, IIT Bombay
+                SIH 2026 Technical Coordinator
               </span>
             </div>
 

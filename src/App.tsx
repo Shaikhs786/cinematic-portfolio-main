@@ -3,6 +3,7 @@ import { AboutSection } from './components/AboutSection';
 import { ResearchPublicationsSection } from './components/ResearchPublicationsSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { MilestonesSimulationsSection } from './components/MilestonesSimulationsSection';
+import { CertificationsSection } from './components/CertificationsSection';
 import { SkillsSection } from './components/SkillsSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { ContactSection } from './components/ContactSection';
@@ -15,6 +16,7 @@ function App() {
       <ResearchPublicationsSection />
       <ProjectsSection />
       <MilestonesSimulationsSection />
+      <CertificationsSection />
       <SkillsSection />
       <ExperienceSection />
       <ContactSection />
