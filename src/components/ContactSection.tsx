@@ -221,10 +221,10 @@ export const ContactSection: FC = () => {
         {/* System Footer Line */}
         <div className="pt-16 mt-16 border-t border-[#8C6D4F]/15 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-4">
           <span className="text-[10px] font-mono tracking-widest text-[#8C6D4F] uppercase">
-            SHAIKH SULEMAN DAUD // PORTFOLIO 2026
+            SHAIKH SULEMAN DAUD // EMBEDDED &amp; FIRMWARE PORTFOLIO
           </span>
           <span className="text-[10px] font-mono text-[#8C6D4F]">
-            © {new Date().getFullYear()} SULEMAN. • ENGINEERED WITH PRECISION
+            © SHAIKH SULEMAN DAUD. • ENGINEERED WITH PRECISION
           </span>
         </div>
 

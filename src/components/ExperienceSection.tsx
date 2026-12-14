@@ -86,7 +86,7 @@ export const ExperienceSection: FC = () => {
               >
                 {/* Desktop Year (Left side of track) */}
                 <div className="hidden md:block w-[140px] shrink-0 pr-8 pt-0.5 text-right">
-                  <span className="text-[10px] font-mono tracking-[0.2em] text-[#8C6D4F] group-hover:text-[#D4AF37] transition-colors">
+                  <span className="text-xs font-mono text-amber-400 tracking-widest uppercase group-hover:text-amber-300 transition-colors">
                     {stop.year}
                   </span>
                 </div>
@@ -101,7 +101,7 @@ export const ExperienceSection: FC = () => {
                 <div className="ml-14 md:ml-12 pl-2">
                   {/* Mobile Year */}
                   <div className="md:hidden mb-1.5">
-                    <span className="text-[10px] font-mono tracking-[0.2em] text-[#D4AF37]">
+                    <span className="text-xs font-mono text-amber-400 tracking-widest uppercase">
                       {stop.year}
                     </span>
                   </div>
