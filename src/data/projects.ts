@@ -3,22 +3,113 @@ export interface Metric {
   value: string;
 }
 
+export interface CaseStudyArchitectureItem {
+  title: string;
+  detail: string;
+}
+
+export interface CaseStudyResultItem {
+  label: string;
+  detail: string;
+}
+
+export interface ProjectCaseStudy {
+  overview: string;
+  architecture: CaseStudyArchitectureItem[];
+  results: CaseStudyResultItem[];
+}
+
 export interface Project {
   number: string;
   title: string;
   category: string;
+  timeline?: string;
   description: string;
+  keyMetricsStrip?: string[];
   githubUrl: string;
   githubLabel?: string;
   linkedinUrl: string;
   linkedinLabel?: string;
   tech: string[];
   metrics: Metric[];
+  caseStudy?: ProjectCaseStudy;
 }
 
 export const projectsData: Project[] = [
   {
     number: '01',
+    title: 'CARDIOEDGE — EDGE-AI ECG ARRHYTHMIA DETECTOR',
+    category: 'EMBEDDED SYSTEMS & TINYML // HARDWARE + EDGE AI',
+    timeline: 'DEC 2026',
+    description:
+      'Standalone, fully offline real-time ECG arrhythmia detection running on an STM32F103C8T6 ("Blue Pill") with < 25 ms on-chip inference latency and 96.40% test accuracy.',
+    keyMetricsStrip: ['96.40% Accuracy', '< 25 ms Latency', '~11.78 KB INT8 Model'],
+    githubUrl: 'https://github.com/Shaikhs786/CardioEdge-STM32-ECG-Arrhythmia-Detector',
+    githubLabel: 'EXPLORE REPO',
+    linkedinUrl: '',
+    linkedinLabel: 'VIEW ARCHITECTURE',
+    tech: [
+      'STM32F103C8T6',
+      'Embedded C/C++',
+      'TinyML (INT8 1D-CNN)',
+      'AD8232 ECG',
+      'I2C / ADC',
+      'OpenOCD',
+      'ST-Link V2',
+    ],
+    metrics: [
+      { label: 'TEST ACCURACY', value: '96.40% (20,000 Beats)' },
+      { label: 'INFERENCE LATENCY', value: '< 25 ms On-Chip' },
+      { label: 'MODEL FOOTPRINT', value: '~11.78 KB INT8 1D-CNN' },
+    ],
+    caseStudy: {
+      overview:
+        'CardioEdge is an offline biomedical hardware prototype engineered to acquire Lead-I cardiac biopotentials, compute live heart rate (BPM), and classify cardiac rhythms directly on an STM32F103C8T6 microcontroller (72 MHz ARM Cortex-M3, 128 KB Flash, 20 KB SRAM) without relying on cloud servers, Wi-Fi, or a companion smartphone.',
+      architecture: [
+        {
+          title: 'Deterministic 250 Hz Acquisition & DSP',
+          detail:
+            "Samples ECG signals from an AD8232 analog front-end via the STM32's 12-bit ADC (PA0) at a strict 4000 µs (250 Hz) interval, buffering a 300-sample (1.2 s) sliding window with mid-rail DC baseline removal (2048.0), exponential smoothing, and adaptive-threshold R-peak detection.",
+        },
+        {
+          title: 'Ultra-Compact INT8 1D-CNN (~11.78 KB)',
+          detail:
+            'Trained a 1D Convolutional Neural Network on the MIT-BIH Arrhythmia Database (resampled to 250 Hz) and applied TensorFlow Lite INT8 post-training quantization so the model coexists smoothly alongside the SSD1306 I2C OLED display buffer (PB6/PB7).',
+        },
+        {
+          title: 'Hardware Lead-Off Safety Interlock',
+          detail:
+            'Continuously monitors AD8232 LO- (PA1) and LO+ (PA2) comparator pins to pause inference immediately and display CHECK ECG PADS! whenever an electrode detaches or loses skin contact.',
+        },
+        {
+          title: '50 Hz Mains Interference Isolation',
+          detail:
+            'Resolved SMPS charger noise (which initially caused R-peak double-counting around 187–197 BPM) via isolated 5V battery/power-bank operation and optimized Right-Leg Drive (RL) placement.',
+        },
+        {
+          title: 'Bare-Metal Build & Flashing',
+          detail:
+            'Compiled raw firmware binaries using arm-none-eabi-gcc and flashed directly to 0x08000000 over SWD using OpenOCD and ST-Link V2.',
+        },
+      ],
+      results: [
+        {
+          label: 'Test Accuracy',
+          detail: '96.40% across 20,000 unseen MIT-BIH test beats (94.53% arrhythmia sensitivity, 96.88% normal specificity)',
+        },
+        {
+          label: 'On-Chip Inference Latency',
+          detail: '< 25 ms per 1.2 s ECG window',
+        },
+        {
+          label: 'Model Footprint',
+          detail: '~11.78 KB (INT8 quantized C header array)',
+        },
+      ],
+    },
+  },
+  {
+    number: '02',
     title: 'AAPADAMITRA (IoT Dam Safety & Telemetry System)',
     category: 'HYDROLOGICAL TELEMETRY & DAM SAFETY',
     description:
@@ -35,7 +126,7 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    number: '02',
+    number: '03',
     title: 'ORBITAL WATCH (SPACE SITUATIONAL AWARENESS)',
     category: 'SPACE-TECH & SATELLITE ORBITAL DYNAMICS',
     description:
@@ -52,7 +143,7 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    number: '03',
+    number: '04',
     title: 'WILD ANIMAL DETECTION & ALERT SYSTEM (AGRI-EYE)',
     category: 'SMART AGRICULTURE & EDGE VISION',
     description:
@@ -69,7 +160,7 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    number: '04',
+    number: '05',
     title: 'IOT-BASED HEALTH MONITORING SYSTEM (HEALTHGUARD)',
     category: 'HEALTHCARE TELEMETRY & REMOTE MONITORING',
     description:
@@ -86,7 +177,7 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    number: '05',
+    number: '06',
     title: 'FARM-TO-FORTUNE: EDGE-AI AGRI TELEMETRY (SIH 2026)',
     category: 'AGRI-TECH & LOW-LATENCY TELEMETRY PIPELINES',
     description:
@@ -103,7 +194,7 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    number: '06',
+    number: '07',
     title: 'IOT SMART PURSE & ANTI-THEFT TRACKER',
     category: 'EMBEDDED ASSET PROTECTION & TRACKING',
     description:
@@ -120,7 +211,7 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    number: '07',
+    number: '08',
     title: 'LASER-BASED SECURITY & PERIMETER DEFENSE (ARDUINO NANO)',
     category: 'OPTOELECTRONIC SECURITY & HARDWARE INTERFACING',
     description:
@@ -137,7 +228,7 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    number: '08',
+    number: '09',
     title: 'SMART SHOES FOR VISUALLY IMPAIRED ASSISTANCE',
     category: 'ASSISTIVE HARDWARE & WEARABLE ELECTRONICS',
     description:
@@ -154,7 +245,7 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    number: '09',
+    number: '10',
     title: 'AUTONOMOUS LINE-FOLLOWING ROBOT',
     category: 'EMBEDDED ROBOTICS & CLOSED-LOOP CONTROL',
     description:

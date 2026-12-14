@@ -115,7 +115,7 @@ export const MilestonesSimulationsSection: FC = () => {
                   // RESEARCH &amp; INNOVATION
                 </span>
                 <span className="text-[9.5px] font-mono tracking-[0.14em] uppercase px-2.5 py-1 rounded-sm border border-[#D4AF37]/40 bg-[#17130E] text-[#F7E7C4]">
-                  COLLEGE WINNER • ZONAL ROUND QUALIFIER
+                  INTERNAL ROUND SELECTED • ZONAL QUALIFIER
                 </span>
               </div>
 
@@ -201,7 +201,7 @@ export const MilestonesSimulationsSection: FC = () => {
               <p
                 className="text-[11px] font-mono tracking-[0.14em] uppercase text-[#C99E5D] mb-4"
               >
-                Selected at College Level &amp; Promoted to Zonal Round
+                SELECTED IN INTERNAL SCREENING • ZONAL ROUND PARTICIPANT
               </p>
 
               {/* Description */}
