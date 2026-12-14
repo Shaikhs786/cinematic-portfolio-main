@@ -24,9 +24,9 @@ export const ProjectsSection: FC = () => {
 
   const handleSelectProject = (index: number) => {
     setActiveProjectIndex(index);
-    if (window.innerWidth < 768) {
+    requestAnimationFrame(() => {
       displayStageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    });
   };
 
   const handleStepProject = (delta: number) => {
@@ -100,10 +100,16 @@ export const ProjectsSection: FC = () => {
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
           className="mb-8"
         >
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[#8C6D4F]">
-              // PROJECT QUICK-JUMP INDEX
-            </span>
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-400" />
+              </span>
+              <span className="text-[10px] font-mono tracking-[0.22em] uppercase text-[#C99E5D]">
+                // INTERACTIVE SYSTEM DIRECTORY — CLICK ANY CARD TO INSPECT
+              </span>
+            </div>
             <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-[#A8988B]">
               {projectsData.length} SYSTEMS
             </span>
@@ -119,7 +125,7 @@ export const ProjectsSection: FC = () => {
                   type="button"
                   onClick={() => handleSelectProject(index)}
                   aria-pressed={isActive}
-                  className={`group relative flex flex-col justify-between text-left p-4 rounded-sm border backdrop-blur-sm transition-all duration-300 cursor-pointer ${
+                  className={`group relative flex flex-col justify-between text-left p-4 rounded-sm border backdrop-blur-sm hover:-translate-y-0.5 transition-all duration-200 cursor-pointer ${
                     isActive
                       ? 'border-amber-400 bg-amber-500/10 shadow-[0_0_20px_rgba(245,158,11,0.15)]'
                       : 'border-amber-500/20 hover:border-amber-400/60 bg-black/60'
@@ -135,10 +141,10 @@ export const ProjectsSection: FC = () => {
                       {project.number}
                     </span>
                     <span
-                      className={`text-xs font-mono transition-all duration-300 ${
+                      className={`text-xs font-mono transition-all duration-200 ${
                         isActive
                           ? 'text-amber-300 translate-x-0.5 translate-y-0.5'
-                          : 'text-[#8C6D4F] group-hover:text-[#F7E7C4] group-hover:translate-x-0.5 group-hover:translate-y-0.5'
+                          : 'text-amber-500/70 group-hover:text-amber-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5'
                       }`}
                     >
                       ↘
@@ -147,7 +153,7 @@ export const ProjectsSection: FC = () => {
 
                   {/* Project Title (Max 2 lines) */}
                   <h3
-                    className={`text-sm font-bold uppercase tracking-wide transition-colors line-clamp-2 leading-snug mb-2 ${
+                    className={`text-sm font-bold uppercase tracking-wide transition-colors line-clamp-2 leading-snug mb-3 ${
                       isActive ? 'text-[#F7E7C4]' : 'text-white group-hover:text-[#F7E7C4]'
                     }`}
                     style={{ fontFamily: "'Montserrat', sans-serif" }}
@@ -155,16 +161,28 @@ export const ProjectsSection: FC = () => {
                     {project.title}
                   </h3>
 
-                  {/* Short Domain Tag */}
-                  <span
-                    className={`text-[10px] font-mono tracking-[0.18em] uppercase transition-colors ${
-                      isActive
-                        ? 'text-amber-300/90'
-                        : 'text-[#A8988B] group-hover:text-[#C99E5D]'
-                    }`}
-                  >
-                    {project.shortTag || project.category}
-                  </span>
+                  {/* Bottom Row: Short Domain Tag & Status / Action Cue */}
+                  <div className="flex items-center justify-between gap-2 w-full mt-auto pt-1">
+                    <span
+                      className={`text-[10px] font-mono tracking-[0.16em] uppercase truncate transition-colors ${
+                        isActive
+                          ? 'text-amber-300/90'
+                          : 'text-[#A8988B] group-hover:text-[#C99E5D]'
+                      }`}
+                    >
+                      {project.shortTag || project.category}
+                    </span>
+
+                    {isActive ? (
+                      <span className="text-amber-400 font-mono text-[10px] tracking-wider uppercase shrink-0 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]">
+                        ● VIEWING
+                      </span>
+                    ) : (
+                      <span className="text-amber-500/70 group-hover:text-amber-300 font-mono text-[10px] tracking-wider uppercase transition-colors shrink-0">
+                        INSPECT ↘
+                      </span>
+                    )}
+                  </div>
                 </button>
               );
             })}
@@ -172,7 +190,7 @@ export const ProjectsSection: FC = () => {
         </motion.div>
 
         {/* Single Active Project Display Stage */}
-        <div ref={displayStageRef} id={`project-${activeProject.number}`} className="scroll-mt-24">
+        <div ref={displayStageRef} id={`project-${activeProject.number}`} className="scroll-mt-20">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeProject.number}
