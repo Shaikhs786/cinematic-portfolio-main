@@ -59,7 +59,7 @@ export const ProjectsSection: FC = () => {
             className="text-[11px] font-medium tracking-[0.35em] uppercase text-[#D4AF37]"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
-            02 / FEATURED PROJECTS
+            03 / FEATURED PROJECTS
           </span>
           <div className="w-20 h-[1px] bg-gradient-to-r from-[#D4AF37]/80 via-[#8C6D4F]/40 to-transparent" />
         </motion.div>
@@ -306,12 +306,12 @@ export const ProjectsSection: FC = () => {
                   </div>
 
                   {/* Action Links */}
-                  <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap gap-3 pt-2">
                     <a
                       href={activeProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-3.5 border border-[#8C6D4F] bg-[#16120E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#EAD8C7] hover:text-black text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.1)] text-center"
+                      className="flex-1 min-w-[150px] inline-flex items-center justify-center space-x-2 px-4 py-3.5 border border-[#8C6D4F] bg-[#16120E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#EAD8C7] hover:text-black text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.1)] text-center"
                       style={{ fontFamily: "'Montserrat', sans-serif" }}
                     >
                       <span>{activeProject.githubLabel || 'GITHUB REPO'}</span>
@@ -322,7 +322,7 @@ export const ProjectsSection: FC = () => {
                       <button
                         type="button"
                         onClick={() => setSelectedProject(activeProject)}
-                        className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-3.5 border border-[#8C6D4F]/50 bg-[#0A0806] hover:border-[#D4AF37] hover:bg-[#1C1610] text-[#BFA895] hover:text-[#F7E7C4] text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 cursor-pointer text-center"
+                        className="flex-1 min-w-[150px] inline-flex items-center justify-center space-x-2 px-4 py-3.5 border border-[#8C6D4F]/50 bg-[#0A0806] hover:border-[#D4AF37] hover:bg-[#1C1610] text-[#BFA895] hover:text-[#F7E7C4] text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 cursor-pointer text-center"
                         style={{ fontFamily: "'Montserrat', sans-serif" }}
                       >
                         <span>{activeProject.linkedinLabel || 'VIEW ARCHITECTURE'}</span>
@@ -333,10 +333,23 @@ export const ProjectsSection: FC = () => {
                         href={activeProject.linkedinUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-3.5 border border-[#8C6D4F]/50 bg-[#0A0806] hover:border-[#D4AF37] hover:bg-[#1C1610] text-[#BFA895] hover:text-[#F7E7C4] text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 text-center"
+                        className="flex-1 min-w-[150px] inline-flex items-center justify-center space-x-2 px-4 py-3.5 border border-[#8C6D4F]/50 bg-[#0A0806] hover:border-[#D4AF37] hover:bg-[#1C1610] text-[#BFA895] hover:text-[#F7E7C4] text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 text-center"
                         style={{ fontFamily: "'Montserrat', sans-serif" }}
                       >
                         <span>{activeProject.linkedinLabel || 'LINKEDIN POST'}</span>
+                        <span className="text-xs">↗</span>
+                      </a>
+                    )}
+
+                    {activeProject.paperUrl && (
+                      <a
+                        href={activeProject.paperUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full inline-flex items-center justify-center space-x-2 px-4 py-3 border border-[#D4AF37]/60 bg-[#17130E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#F7E7C4] hover:text-black text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.12)] text-center"
+                        style={{ fontFamily: "'Montserrat', sans-serif" }}
+                      >
+                        <span>{activeProject.paperLabel || 'PUBLISHED PAPER'}</span>
                         <span className="text-xs">↗</span>
                       </a>
                     )}
@@ -523,16 +536,30 @@ export const ProjectsSection: FC = () => {
                   ))}
                 </div>
 
-                <a
-                  href={selectedProject.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 inline-flex items-center justify-center space-x-2 px-5 py-3 border border-[#8C6D4F] bg-[#16120E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#EAD8C7] hover:text-black text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.12)]"
-                  style={{ fontFamily: "'Montserrat', sans-serif" }}
-                >
-                  <span>{selectedProject.githubLabel || 'EXPLORE REPO'}</span>
-                  <span className="text-xs">↗</span>
-                </a>
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  {selectedProject.paperUrl && (
+                    <a
+                      href={selectedProject.paperUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center space-x-2 px-5 py-3 border border-[#D4AF37]/60 bg-[#17130E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#F7E7C4] hover:text-black text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.12)]"
+                      style={{ fontFamily: "'Montserrat', sans-serif" }}
+                    >
+                      <span>{selectedProject.paperLabel || 'PUBLISHED PAPER'}</span>
+                      <span className="text-xs">↗</span>
+                    </a>
+                  )}
+                  <a
+                    href={selectedProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center space-x-2 px-5 py-3 border border-[#8C6D4F] bg-[#16120E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#EAD8C7] hover:text-black text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.12)]"
+                    style={{ fontFamily: "'Montserrat', sans-serif" }}
+                  >
+                    <span>{selectedProject.githubLabel || 'EXPLORE REPO'}</span>
+                    <span className="text-xs">↗</span>
+                  </a>
+                </div>
               </div>
             </motion.div>
           </motion.div>

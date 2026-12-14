@@ -257,7 +257,7 @@ export const AboutSection: FC = () => {
                 Published
               </span>
               <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#A8988B] mt-0.5">
-                JOIREM Journal Author
+                2X JOIREM Journal Author
               </span>
             </div>
 
@@ -283,7 +283,7 @@ export const AboutSection: FC = () => {
                 National
               </span>
               <span className="text-[10px] font-medium tracking-[0.18em] uppercase text-[#A8988B] mt-0.5">
-                ISRO BAH, IETE, SIH, DIPEX
+                ISRO BAH, AVISHKAR, IETE, SIH, DIPEX
               </span>
             </div>
           </motion.div>

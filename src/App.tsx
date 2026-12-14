@@ -1,5 +1,6 @@
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
+import { ResearchPublicationsSection } from './components/ResearchPublicationsSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { MilestonesSimulationsSection } from './components/MilestonesSimulationsSection';
 import { SkillsSection } from './components/SkillsSection';
@@ -11,6 +12,7 @@ function App() {
     <div className="w-full min-h-screen bg-black text-[#E8DFD8] selection:bg-[#cbb59d] selection:text-black">
       <HeroSection />
       <AboutSection />
+      <ResearchPublicationsSection />
       <ProjectsSection />
       <MilestonesSimulationsSection />
       <SkillsSection />

@@ -31,6 +31,8 @@ export interface Project {
   githubLabel?: string;
   linkedinUrl: string;
   linkedinLabel?: string;
+  paperUrl?: string;
+  paperLabel?: string;
   tech: string[];
   metrics: Metric[];
   caseStudy?: ProjectCaseStudy;
@@ -50,6 +52,9 @@ export const projectsData: Project[] = [
     githubLabel: 'EXPLORE REPO',
     linkedinUrl: '',
     linkedinLabel: 'VIEW ARCHITECTURE',
+    paperUrl:
+      'https://joirem.com/wp-content/uploads/journal/published_paper/volume-04/issue-12/J_z3yU8Kvw.pdf',
+    paperLabel: 'PUBLISHED PAPER',
     tech: [
       'STM32F103C8T6',
       'Embedded C/C++',
@@ -157,6 +162,9 @@ export const projectsData: Project[] = [
     githubLabel: 'GITHUB REPO',
     linkedinUrl: 'https://www.linkedin.com/posts/shaikhsulemandaud_iot-embeddedsystems-esp32-activity-7430580990986772480-YLU9',
     linkedinLabel: 'LINKEDIN POST',
+    paperUrl:
+      'https://joirem.com/wp-content/uploads/journal/published_paper/volume-04/issue-1/J_XPj6bIJ3.pdf',
+    paperLabel: 'PUBLISHED PAPER',
     tech: ['ESP32-CAM', 'PIR SENSOR', 'TELEGRAM API', 'EMBEDDED C', 'EDGE IOT'],
     metrics: [
       { label: 'PUBLICATION', value: 'JOIREM Journal' },
@@ -202,6 +210,32 @@ export const projectsData: Project[] = [
   },
   {
     number: '07',
+    title: 'GRAMIN — SOLAR DOCTOR (EDGE PHOTOVOLTAIC DIAGNOSTIC SYSTEM)',
+    category: 'EDGE DIAGNOSTICS & RENEWABLE ENERGY // AVISHKAR ZONAL',
+    shortTag: 'EDGE DIAGNOSTICS • PV SOLAR',
+    timeline: 'AVISHKAR 2026 ZONAL QUALIFIER',
+    description:
+      'Offline edge-computed photovoltaic health diagnostic and power-loss calculation system built for rural solar installations. Uses an ESP8266 NodeMCU, INA219 high-side current/voltage sensor, calibrated LDR irradiance sensor, and local 0.96" SSD1306 OLED to detect soiling, shading, and panel degradation in real time without internet dependency.',
+    githubUrl: 'https://lnkd.in/p/grF2A_3J',
+    githubLabel: 'AVISHKAR ZONAL POST',
+    linkedinUrl: 'https://github.com/Shaikhs786',
+    linkedinLabel: 'VIEW PROFILE',
+    tech: [
+      'ESP8266 NodeMCU',
+      'INA219 (Current/Power)',
+      'Calibrated LDR',
+      'SSD1306 OLED',
+      'Embedded C',
+      'Edge Diagnostics',
+    ],
+    metrics: [
+      { label: 'RECOGNITION', value: 'Avishkar 2026 Zonal Round' },
+      { label: 'SENSING', value: 'INA219 Current/Voltage + Calibrated LDR' },
+      { label: 'INTERFACE', value: 'Offline 0.96" SSD1306 OLED Telemetry' },
+    ],
+  },
+  {
+    number: '08',
     title: 'IOT SMART PURSE & ANTI-THEFT TRACKER',
     category: 'EMBEDDED ASSET PROTECTION & TRACKING',
     shortTag: 'RFID • ASSET SECURITY',
@@ -219,7 +253,7 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    number: '08',
+    number: '09',
     title: 'LASER-BASED SECURITY & PERIMETER DEFENSE (ARDUINO NANO)',
     category: 'OPTOELECTRONIC SECURITY & HARDWARE INTERFACING',
     shortTag: 'OPTOELECTRONICS • NANO',
@@ -237,7 +271,7 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    number: '09',
+    number: '10',
     title: 'SMART SHOES FOR VISUALLY IMPAIRED ASSISTANCE',
     category: 'ASSISTIVE HARDWARE & WEARABLE ELECTRONICS',
     shortTag: 'ASSISTIVE WEARABLE',
@@ -255,7 +289,7 @@ export const projectsData: Project[] = [
     ],
   },
   {
-    number: '10',
+    number: '11',
     title: 'AUTONOMOUS LINE-FOLLOWING ROBOT',
     category: 'EMBEDDED ROBOTICS & CLOSED-LOOP CONTROL',
     shortTag: 'EMBEDDED ROBOTICS • PWM',
