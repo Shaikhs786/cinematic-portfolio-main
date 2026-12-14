@@ -1,10 +1,13 @@
-import { useState, useEffect, type FC } from 'react';
+import { useState, useEffect, useRef, type FC } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import ScrollStack, { ScrollStackItem } from './ScrollStack';
 import { projectsData, type Project } from '../data/projects';
 
 export const ProjectsSection: FC = () => {
+  const [activeProjectIndex, setActiveProjectIndex] = useState<number>(0);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const displayStageRef = useRef<HTMLDivElement | null>(null);
+
+  const activeProject = projectsData[activeProjectIndex] ?? projectsData[0];
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -19,10 +22,21 @@ export const ProjectsSection: FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedProject]);
 
+  const handleSelectProject = (index: number) => {
+    setActiveProjectIndex(index);
+    if (window.innerWidth < 768) {
+      displayStageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleStepProject = (delta: number) => {
+    setActiveProjectIndex((prev) => (prev + delta + projectsData.length) % projectsData.length);
+  };
+
   return (
     <section
       id="projects"
-      className="relative z-10 w-full bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black pt-20 pb-32 md:pb-48 px-6 sm:px-12 lg:px-20 overflow-hidden"
+      className="relative z-10 w-full bg-black text-[#E8DFD8] font-sans selection:bg-[#cbb59d] selection:text-black pt-20 pb-20 md:pb-28 px-6 sm:px-12 lg:px-20 overflow-hidden"
     >
       {/* Scroll anchor alias for legacy links */}
       <div id="work" className="absolute top-0 left-0" />
@@ -56,7 +70,7 @@ export const ProjectsSection: FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col md:flex-row md:items-end justify-between mb-16"
+          className="flex flex-col md:flex-row md:items-end justify-between mb-12"
         >
           <h2
             className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] tracking-tight uppercase leading-[0.85] select-none"
@@ -74,17 +88,17 @@ export const ProjectsSection: FC = () => {
             className="text-xs sm:text-sm font-light text-[#A8988B] max-w-sm mt-4 md:mt-0 leading-relaxed"
             style={{ fontFamily: "'Montserrat', sans-serif" }}
           >
-            Scroll down to unfold the system architecture cards. Each project was engineered to solve real-world embedded, IoT, and space technology challenges.
+            Select any system from the index below to inspect its architecture. Each project was engineered to solve real-world embedded, IoT, and space technology challenges.
           </p>
         </motion.div>
 
-        {/* Project Quick-Jump Index Grid */}
+        {/* Top Project Selector Grid */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-12"
+          className="mb-8"
         >
           <div className="flex items-center justify-between mb-3">
             <span className="text-[10px] font-mono tracking-[0.25em] uppercase text-[#8C6D4F]">
@@ -95,210 +109,248 @@ export const ProjectsSection: FC = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {projectsData.map((project) => (
-              <button
-                key={`index-${project.number}`}
-                type="button"
-                onClick={() => {
-                  const target = document.getElementById(`project-${project.number}`);
-                  target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-                className="group relative flex flex-col justify-between text-left p-4 rounded-sm border border-amber-500/20 hover:border-amber-400/70 bg-black/60 backdrop-blur-sm transition-all duration-300 cursor-pointer hover:shadow-[0_10px_28px_rgba(212,175,55,0.12)]"
-              >
-                {/* Top Row: Index & Down-Right Arrow */}
-                <div className="flex items-center justify-between w-full mb-2">
-                  <span className="text-xs font-mono font-bold text-[#D4AF37]">
-                    {project.number}
-                  </span>
-                  <span className="text-xs font-mono text-[#8C6D4F] group-hover:text-[#F7E7C4] group-hover:translate-x-0.5 group-hover:translate-y-0.5 transition-all duration-300">
-                    ↘
-                  </span>
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8">
+            {projectsData.map((project, index) => {
+              const isActive = index === activeProjectIndex;
 
-                {/* Project Title (Max 2 lines) */}
-                <h3
-                  className="text-sm font-bold uppercase tracking-wide text-white group-hover:text-[#F7E7C4] transition-colors line-clamp-2 leading-snug mb-2"
-                  style={{ fontFamily: "'Montserrat', sans-serif" }}
+              return (
+                <button
+                  key={`index-${project.number}`}
+                  type="button"
+                  onClick={() => handleSelectProject(index)}
+                  aria-pressed={isActive}
+                  className={`group relative flex flex-col justify-between text-left p-4 rounded-sm border backdrop-blur-sm transition-all duration-300 cursor-pointer ${
+                    isActive
+                      ? 'border-amber-400 bg-amber-500/10 shadow-[0_0_20px_rgba(245,158,11,0.15)]'
+                      : 'border-amber-500/20 hover:border-amber-400/60 bg-black/60'
+                  }`}
                 >
-                  {project.title}
-                </h3>
+                  {/* Top Row: Index & Indicator */}
+                  <div className="flex items-center justify-between w-full mb-2">
+                    <span
+                      className={`text-xs font-mono font-bold transition-colors ${
+                        isActive ? 'text-amber-300' : 'text-[#D4AF37]'
+                      }`}
+                    >
+                      {project.number}
+                    </span>
+                    <span
+                      className={`text-xs font-mono transition-all duration-300 ${
+                        isActive
+                          ? 'text-amber-300 translate-x-0.5 translate-y-0.5'
+                          : 'text-[#8C6D4F] group-hover:text-[#F7E7C4] group-hover:translate-x-0.5 group-hover:translate-y-0.5'
+                      }`}
+                    >
+                      ↘
+                    </span>
+                  </div>
 
-                {/* Short Domain Tag */}
-                <span className="text-[10px] font-mono tracking-[0.18em] uppercase text-[#A8988B] group-hover:text-[#C99E5D] transition-colors">
-                  {project.shortTag || project.category}
-                </span>
-              </button>
-            ))}
+                  {/* Project Title (Max 2 lines) */}
+                  <h3
+                    className={`text-sm font-bold uppercase tracking-wide transition-colors line-clamp-2 leading-snug mb-2 ${
+                      isActive ? 'text-[#F7E7C4]' : 'text-white group-hover:text-[#F7E7C4]'
+                    }`}
+                    style={{ fontFamily: "'Montserrat', sans-serif" }}
+                  >
+                    {project.title}
+                  </h3>
+
+                  {/* Short Domain Tag */}
+                  <span
+                    className={`text-[10px] font-mono tracking-[0.18em] uppercase transition-colors ${
+                      isActive
+                        ? 'text-amber-300/90'
+                        : 'text-[#A8988B] group-hover:text-[#C99E5D]'
+                    }`}
+                  >
+                    {project.shortTag || project.category}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </motion.div>
 
-        {/* React Bits Stacking Deck */}
-        <ScrollStack
-          itemDistance={20}
-          itemScale={0.035}
-          itemStackDistance={28}
-          stackPosition="15%"
-          scaleEndPosition="6%"
-          baseScale={0.88}
-          useWindowScroll={true}
-        >
-          {projectsData.map((project) => (
-            <ScrollStackItem
-              key={project.title}
-              id={`project-${project.number}`}
-              itemClassName="scroll-mt-24"
+        {/* Single Active Project Display Stage */}
+        <div ref={displayStageRef} id={`project-${activeProject.number}`} className="scroll-mt-24">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeProject.number}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-full rounded-2xl border border-[#8C6D4F]/50 bg-[#0E0C0A] p-8 sm:p-12 shadow-[0_25px_70px_rgba(0,0,0,0.98)] group overflow-hidden transition-colors duration-500 hover:border-[#D4AF37]"
             >
-              <div className="relative w-full rounded-2xl border border-[#8C6D4F]/50 bg-[#0E0C0A] p-8 sm:p-12 shadow-[0_25px_70px_rgba(0,0,0,0.98)] group overflow-hidden transition-colors duration-500 hover:border-[#D4AF37]">
+              {/* Top Gold Border Light Flare */}
+              <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/80 to-transparent" />
+
+              {/* Corner Minimal L-Brackets */}
+              <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#D4AF37]/60 group-hover:border-[#D4AF37] transition-colors" />
+              <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#D4AF37]/60 group-hover:border-[#D4AF37] transition-colors" />
+              <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#D4AF37]/60 group-hover:border-[#D4AF37] transition-colors" />
+              <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#D4AF37]/60 group-hover:border-[#D4AF37] transition-colors" />
+
+              {/* Big Background Watermark Number */}
+              <span
+                className="absolute -bottom-6 -right-3 text-8xl sm:text-9xl font-bold text-[#EAD8C7]/5 select-none pointer-events-none leading-none"
+                style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+              >
+                {activeProject.number}
+              </span>
+
+              {/* Content Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
                 
-                {/* Top Gold Border Light Flare */}
-                <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/80 to-transparent" />
-
-                {/* Corner Minimal L-Brackets */}
-                <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-[#D4AF37]/60 group-hover:border-[#D4AF37] transition-colors" />
-                <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-[#D4AF37]/60 group-hover:border-[#D4AF37] transition-colors" />
-                <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-[#D4AF37]/60 group-hover:border-[#D4AF37] transition-colors" />
-                <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-[#D4AF37]/60 group-hover:border-[#D4AF37] transition-colors" />
-
-                {/* Big Background Watermark Number */}
-                <span
-                  className="absolute -bottom-6 -right-3 text-8xl sm:text-9xl font-bold text-[#EAD8C7]/5 select-none pointer-events-none leading-none"
-                  style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-                >
-                  {project.number}
-                </span>
-
-                {/* Content Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
-                  
-                  {/* Left Column (7 Cols) */}
-                  <div className="lg:col-span-7 flex flex-col justify-between">
-                    <div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <div className="flex items-center space-x-3">
-                          <span className="text-xs font-mono font-bold text-[#D4AF37]">
-                            {project.number} //
-                          </span>
-                          <span className="text-[10.5px] font-mono tracking-[0.25em] uppercase text-[#A8988B]">
-                            {project.category}
-                          </span>
-                        </div>
-                        {project.timeline && (
-                          <span className="text-[9.5px] font-mono tracking-[0.2em] uppercase px-2.5 py-0.5 rounded-sm border border-[#D4AF37]/40 bg-[#17130E] text-[#F7E7C4]">
-                            {project.timeline}
-                          </span>
-                        )}
+                {/* Left Column (7 Cols) */}
+                <div className="lg:col-span-7 flex flex-col justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                      <div className="flex items-center space-x-3">
+                        <span className="text-xs font-mono font-bold text-[#D4AF37]">
+                          {activeProject.number} //
+                        </span>
+                        <span className="text-[10.5px] font-mono tracking-[0.25em] uppercase text-[#A8988B]">
+                          {activeProject.category}
+                        </span>
                       </div>
-
-                      <h3
-                        className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white mb-4 group-hover:text-[#F7E7C4] transition-colors uppercase leading-[0.9]"
-                        style={{ fontFamily: "'Bebas Neue', sans-serif" }}
-                      >
-                        {project.title}
-                      </h3>
-
-                      <p
-                        className={`text-xs sm:text-sm md:text-[14px] font-light text-[#BDB0A4] leading-[1.85] tracking-wide max-w-2xl ${
-                          project.keyMetricsStrip ? 'mb-5' : 'mb-8'
-                        }`}
-                        style={{ fontFamily: "'Montserrat', sans-serif" }}
-                      >
-                        {project.description}
-                      </p>
-
-                      {/* Key Metrics Strip (Compact Pill Badges) */}
-                      {project.keyMetricsStrip && project.keyMetricsStrip.length > 0 && (
-                        <div className="flex flex-wrap gap-2 mb-6">
-                          {project.keyMetricsStrip.map((item) => (
-                            <span
-                              key={item}
-                              className="px-2.5 py-1 text-[10px] font-mono tracking-[0.14em] uppercase rounded-sm border border-[#D4AF37]/45 bg-[#17130E] text-[#F7E7C4]"
-                            >
-                              {item}
-                            </span>
-                          ))}
-                        </div>
+                      {activeProject.timeline && (
+                        <span className="text-[9.5px] font-mono tracking-[0.2em] uppercase px-2.5 py-0.5 rounded-sm border border-[#D4AF37]/40 bg-[#17130E] text-[#F7E7C4]">
+                          {activeProject.timeline}
+                        </span>
                       )}
                     </div>
 
-                    {/* Tech Stack Pills */}
-                    <div className="flex flex-wrap gap-2 pt-6 border-t border-[#8C6D4F]/25">
-                      {project.tech.map((t) => (
-                        <span
-                          key={t}
-                          className="px-3 py-1 text-[10px] font-medium tracking-[0.16em] uppercase rounded-sm border border-[#8C6D4F]/40 bg-[#16120E] text-[#E8D7C5] group-hover:border-[#D4AF37]/50 transition-all duration-300"
-                          style={{ fontFamily: "'Montserrat', sans-serif" }}
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
+                    <h3
+                      className="text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-white mb-4 group-hover:text-[#F7E7C4] transition-colors uppercase leading-[0.9]"
+                      style={{ fontFamily: "'Bebas Neue', sans-serif" }}
+                    >
+                      {activeProject.title}
+                    </h3>
+
+                    <p
+                      className={`text-xs sm:text-sm md:text-[14px] font-light text-[#BDB0A4] leading-[1.85] tracking-wide max-w-2xl ${
+                        activeProject.keyMetricsStrip ? 'mb-5' : 'mb-8'
+                      }`}
+                      style={{ fontFamily: "'Montserrat', sans-serif" }}
+                    >
+                      {activeProject.description}
+                    </p>
+
+                    {/* Key Metrics Strip (Compact Pill Badges) */}
+                    {activeProject.keyMetricsStrip && activeProject.keyMetricsStrip.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mb-6">
+                        {activeProject.keyMetricsStrip.map((item) => (
+                          <span
+                            key={item}
+                            className="px-2.5 py-1 text-[10px] font-mono tracking-[0.14em] uppercase rounded-sm border border-[#D4AF37]/45 bg-[#17130E] text-[#F7E7C4]"
+                          >
+                            {item}
+                          </span>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
-                  {/* Right Column (5 Cols) */}
-                  <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-6 lg:pl-6 lg:border-l lg:border-[#8C6D4F]/25">
-                    <div className="space-y-3">
-                      <span className="text-[9.5px] font-mono tracking-[0.25em] uppercase text-[#8C6D4F] block mb-2">
-                        // HARDWARE &amp; SYSTEM METRICS
+                  {/* Tech Stack Pills */}
+                  <div className="flex flex-wrap gap-2 pt-6 border-t border-[#8C6D4F]/25">
+                    {activeProject.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="px-3 py-1 text-[10px] font-medium tracking-[0.16em] uppercase rounded-sm border border-[#8C6D4F]/40 bg-[#16120E] text-[#E8D7C5] group-hover:border-[#D4AF37]/50 transition-all duration-300"
+                        style={{ fontFamily: "'Montserrat', sans-serif" }}
+                      >
+                        {t}
                       </span>
-                      {project.metrics.map((m) => (
-                        <div
-                          key={m.label}
-                          className="p-3.5 rounded-sm border border-[#8C6D4F]/25 bg-[#050403] flex items-center justify-between gap-3"
-                        >
-                          <span className="text-[10px] font-mono text-[#A8988B]">
-                            {m.label}
-                          </span>
-                          <span className="text-[11px] font-mono font-medium text-[#F7E7C4] text-right">
-                            {m.value}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
+                    ))}
+                  </div>
+                </div>
 
-                    {/* Action Links */}
-                    <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                {/* Right Column (5 Cols) */}
+                <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-6 lg:pl-6 lg:border-l lg:border-[#8C6D4F]/25">
+                  <div className="space-y-3">
+                    <span className="text-[9.5px] font-mono tracking-[0.25em] uppercase text-[#8C6D4F] block mb-2">
+                      // HARDWARE &amp; SYSTEM METRICS
+                    </span>
+                    {activeProject.metrics.map((m) => (
+                      <div
+                        key={m.label}
+                        className="p-3.5 rounded-sm border border-[#8C6D4F]/25 bg-[#050403] flex items-center justify-between gap-3"
+                      >
+                        <span className="text-[10px] font-mono text-[#A8988B]">
+                          {m.label}
+                        </span>
+                        <span className="text-[11px] font-mono font-medium text-[#F7E7C4] text-right">
+                          {m.value}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Action Links */}
+                  <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                    <a
+                      href={activeProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-3.5 border border-[#8C6D4F] bg-[#16120E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#EAD8C7] hover:text-black text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.1)] text-center"
+                      style={{ fontFamily: "'Montserrat', sans-serif" }}
+                    >
+                      <span>{activeProject.githubLabel || 'GITHUB REPO'}</span>
+                      <span className="text-xs">↗</span>
+                    </a>
+
+                    {activeProject.caseStudy ? (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(activeProject)}
+                        className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-3.5 border border-[#8C6D4F]/50 bg-[#0A0806] hover:border-[#D4AF37] hover:bg-[#1C1610] text-[#BFA895] hover:text-[#F7E7C4] text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 cursor-pointer text-center"
+                        style={{ fontFamily: "'Montserrat', sans-serif" }}
+                      >
+                        <span>{activeProject.linkedinLabel || 'VIEW ARCHITECTURE'}</span>
+                        <span className="text-xs">↗</span>
+                      </button>
+                    ) : (
                       <a
-                        href={project.githubUrl}
+                        href={activeProject.linkedinUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-3.5 border border-[#8C6D4F] bg-[#16120E] hover:border-[#D4AF37] hover:bg-[#D4AF37] text-[#EAD8C7] hover:text-black text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.1)] text-center"
+                        className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-3.5 border border-[#8C6D4F]/50 bg-[#0A0806] hover:border-[#D4AF37] hover:bg-[#1C1610] text-[#BFA895] hover:text-[#F7E7C4] text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 text-center"
                         style={{ fontFamily: "'Montserrat', sans-serif" }}
                       >
-                        <span>{project.githubLabel || 'GITHUB REPO'}</span>
+                        <span>{activeProject.linkedinLabel || 'LINKEDIN POST'}</span>
                         <span className="text-xs">↗</span>
                       </a>
-
-                      {project.caseStudy ? (
-                        <button
-                          type="button"
-                          onClick={() => setSelectedProject(project)}
-                          className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-3.5 border border-[#8C6D4F]/50 bg-[#0A0806] hover:border-[#D4AF37] hover:bg-[#1C1610] text-[#BFA895] hover:text-[#F7E7C4] text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 cursor-pointer text-center"
-                          style={{ fontFamily: "'Montserrat', sans-serif" }}
-                        >
-                          <span>{project.linkedinLabel || 'VIEW ARCHITECTURE'}</span>
-                          <span className="text-xs">↗</span>
-                        </button>
-                      ) : (
-                        <a
-                          href={project.linkedinUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="flex-1 inline-flex items-center justify-center space-x-2 px-4 py-3.5 border border-[#8C6D4F]/50 bg-[#0A0806] hover:border-[#D4AF37] hover:bg-[#1C1610] text-[#BFA895] hover:text-[#F7E7C4] text-[11px] font-medium tracking-[0.2em] uppercase transition-all duration-300 text-center"
-                          style={{ fontFamily: "'Montserrat', sans-serif" }}
-                        >
-                          <span>{project.linkedinLabel || 'LINKEDIN POST'}</span>
-                          <span className="text-xs">↗</span>
-                        </a>
-                      )}
-                    </div>
+                    )}
                   </div>
-
                 </div>
               </div>
-            </ScrollStackItem>
-          ))}
-        </ScrollStack>
+
+              {/* Sequential Console Navigation Bar */}
+              <div className="relative z-10 mt-8 pt-6 border-t border-[#8C6D4F]/25 flex items-center justify-between gap-4">
+                <button
+                  type="button"
+                  onClick={() => handleStepProject(-1)}
+                  className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-sm border border-[#8C6D4F]/40 bg-[#0A0806] hover:border-[#D4AF37] hover:bg-[#16120E] text-[#BFA895] hover:text-[#F7E7C4] text-[10.5px] font-mono tracking-[0.18em] uppercase transition-all duration-300 cursor-pointer"
+                >
+                  <span>← PREV SYSTEM</span>
+                </button>
+
+                <span className="text-xs font-mono tracking-[0.25em] text-[#D4AF37]">
+                  {String(activeProjectIndex + 1).padStart(2, '0')} / {String(projectsData.length).padStart(2, '0')}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => handleStepProject(1)}
+                  className="inline-flex items-center space-x-2 px-4 py-2.5 rounded-sm border border-[#8C6D4F]/40 bg-[#0A0806] hover:border-[#D4AF37] hover:bg-[#16120E] text-[#BFA895] hover:text-[#F7E7C4] text-[10.5px] font-mono tracking-[0.18em] uppercase transition-all duration-300 cursor-pointer"
+                >
+                  <span>NEXT SYSTEM →</span>
+                </button>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
 
       </div>
 
